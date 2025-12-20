@@ -37,6 +37,7 @@ import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import Image from "next/image";
+import { Label } from "@/components/ui/label";
 
 const LocationPicker = dynamic(() => import("@/components/map/LocationPicker").then(mod => mod.LocationPicker), {
   ssr: false,
