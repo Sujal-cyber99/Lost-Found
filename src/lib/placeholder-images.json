@@ -26,9 +26,9 @@
     },
     {
       "id": "5",
-      "description": "A children's teddy bear.",
-      "imageUrl": "https://images.unsplash.com/photo-1562040506-a9b32cb51b94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0ZWRkeSUyMGJlYXJ8ZW58MHx8fHwxNzY2MjE1MTU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "teddy bear"
+      "description": "A black watch on a wooden table.",
+      "imageUrl": "https://storage.googleapis.com/aifirebase-codegen.appspot.com/13_07_24_11_49_06_861413.jpg",
+      "imageHint": "black watch"
     },
     {
       "id": "6",
