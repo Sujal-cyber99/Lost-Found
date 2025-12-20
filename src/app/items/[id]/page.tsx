@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, use } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { format } from "date-fns";
@@ -33,7 +33,7 @@ type ItemPageProps = {
 };
 
 export default function ItemPage({ params }: ItemPageProps) {
-  const { id } = params;
+  const { id } = use(params);
   const [item, setItem] = useState<Item | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -160,7 +160,7 @@ export default function ItemPage({ params }: ItemPageProps) {
             </div>
           </div>
           
-          <div className="h-80 w-full rounded-lg overflow-hidden border relative z-10">
+          <div className="h-80 w-full rounded-lg overflow-hidden border relative z-0">
             <ItemsMap items={[item]} />
           </div>
           
