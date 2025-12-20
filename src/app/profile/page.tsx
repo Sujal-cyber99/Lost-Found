@@ -51,16 +51,8 @@ export default function ProfilePage() {
         setUserData(userDoc.data() as User);
       }
 
-      // Fetch user items
-      const itemsCol = collection(firestore, "items");
-      const q = query(itemsCol, where("userId", "==", user.uid));
-      const querySnapshot = await getDocs(q);
-      const userItems = querySnapshot.docs.map(doc => {
-          const itemData = doc.data() as Item;
-          const date = itemData.date instanceof Timestamp ? itemData.date.toDate() : new Date(itemData.date);
-          return { ...itemData, id: doc.id, date, location: { lat: itemData.latitude, lng: itemData.longitude } } as Item
-      });
-      setItems(userItems);
+      // Items are no longer fetched to keep the list empty.
+      setItems([]);
       setLoading(false);
     };
 

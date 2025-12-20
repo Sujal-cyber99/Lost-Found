@@ -20,7 +20,7 @@ const ItemsMap = dynamic(() => import("@/components/map/ItemsMap").then(mod => m
 
 export function HomePage() {
   const [initialItems, setInitialItems] = useState<Item[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const [filters, setFilters] = useState({
     query: "",
@@ -29,9 +29,35 @@ export function HomePage() {
   });
 
   useEffect(() => {
-    // Items are no longer fetched to keep the list empty.
-    setInitialItems([]);
-    setLoading(false);
+    const fetchItems = async () => {
+      setLoading(true);
+      const { firestore } = initializeFirebase();
+      const itemsCol = collection(firestore, "items");
+      const querySnapshot = await getDocs(itemsCol);
+      const allItems = querySnapshot.docs.map(doc => {
+        const itemData = doc.data();
+        const date = itemData.date instanceof Timestamp ? itemData.date.toDate() : new Date(itemData.date);
+        return {
+          id: doc.id,
+          title: itemData.title,
+          description: itemData.description,
+          category: itemData.category,
+          status: itemData.status,
+          date: date,
+          imageUrls: itemData.imageUrls || [],
+          location: { lat: itemData.latitude, lng: itemData.longitude },
+          latitude: itemData.latitude,
+          longitude: itemData.longitude,
+          userId: itemData.userId,
+          userName: itemData.userName,
+          contact: itemData.contact,
+          userAvatarUrl: itemData.userAvatarUrl,
+        } as Item;
+      });
+      setInitialItems(allItems);
+      setLoading(false);
+    };
+    fetchItems();
   }, []);
 
   const filteredItems = useMemo(() => {
