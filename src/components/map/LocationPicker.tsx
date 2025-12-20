@@ -37,21 +37,21 @@ export function LocationPicker({ value, onChange }: LocationPickerProps) {
   const mapKey = useId();
 
   const gitamBounds: L.LatLngBoundsExpression = [
-    [17.780, 83.369165],
-    [17.789, 83.379165],
+    [17.775, 83.365], // Southwest corner
+    [17.790, 83.385], // Northeast corner
   ];
   
-  const gitamCenter: [number, number] = [17.7845, 83.374165];
+  const gitamCenter: [number, number] = [17.783, 83.375];
 
   return (
     <MapContainer
       key={mapKey}
       center={value.lat ? value : gitamCenter}
-      zoom={16}
+      zoom={15}
       scrollWheelZoom={false}
       style={{ height: '100%', width: '100%', cursor: 'crosshair' }}
       maxBounds={gitamBounds}
-      minZoom={15}
+      minZoom={14}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
