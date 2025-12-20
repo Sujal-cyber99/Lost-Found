@@ -10,21 +10,7 @@ First, install the dependencies:
 npm install
 ```
 
-Next, create an environment file by copying the example:
-
-```bash
-cp .env.local.example .env.local
-```
-
-You will need a Google Maps API key to run this application. You can get one from the [Google Cloud Console](https://console.cloud.google.com/google/maps-apis). Make sure to enable the "Maps JavaScript API".
-
-Add your API key to the `.env.local` file:
-
-```
-NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=YOUR_API_KEY_HERE
-```
-
-Finally, run the development server:
+Next, run the development server:
 
 ```bash
 npm run dev

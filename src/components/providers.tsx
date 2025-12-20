@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { APIProvider } from "@vis.gl/react-google-maps";
 import { AuthContext } from "@/hooks/use-auth";
 import type { User } from "@/lib/types";
 
@@ -77,9 +76,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider value={authContextValue}>
-      <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}>
-        {children}
-      </APIProvider>
+      {children}
     </AuthContext.Provider>
   );
 }

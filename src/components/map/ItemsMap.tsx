@@ -1,8 +1,42 @@
 "use client";
 
-import { Map, AdvancedMarker } from "@vis.gl/react-google-maps";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import type { Item } from "@/lib/types";
 import { useRouter } from "next/navigation";
+import L from 'leaflet';
+
+const iconLost = new L.Icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
+});
+
+const iconFound = new L.Icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-green.png',
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
+});
+
+const iconResolved = new L.Icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-grey.png',
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
+});
+
+function MapUpdater({ center }: { center: [number, number] }) {
+  const map = useMap();
+  map.setView(center, map.getZoom());
+  return null;
+}
 
 export function ItemsMap({ items }: { items: Item[] }) {
   const router = useRouter();
@@ -15,31 +49,40 @@ export function ItemsMap({ items }: { items: Item[] }) {
     );
   }
   
-  const center = items.length > 0 ? items[0].location : { lat: 40.7128, lng: -74.0060 };
+  const center: [number, number] = items.length > 0 ? [items[0].location.lat, items[0].location.lng] : [40.7128, -74.0060];
+
+  const getIcon = (status: Item['status']) => {
+    switch (status) {
+      case 'lost': return iconLost;
+      case 'found': return iconFound;
+      case 'resolved': return iconResolved;
+      default: return iconResolved;
+    }
+  }
 
   return (
-    <Map
-      defaultCenter={center}
-      defaultZoom={9}
-      gestureHandling={"greedy"}
-      disableDefaultUI={true}
-      mapId="finderskeepers_map"
-    >
+    <MapContainer center={center} zoom={9} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      <MapUpdater center={center} />
       {items.map((item) => (
-        <AdvancedMarker
+        <Marker
           key={item.id}
-          position={item.location}
-          onClick={() => router.push(`/items/${item.id}`)}
+          position={[item.location.lat, item.location.lng]}
+          icon={getIcon(item.status)}
+          eventHandlers={{
+            click: () => {
+              router.push(`/items/${item.id}`)
+            },
+          }}
         >
-          <div
-            className={`h-6 w-6 rounded-full border-2 border-white shadow-lg cursor-pointer transition-transform hover:scale-110
-              ${item.status === "lost" ? "bg-red-500" : ""}
-              ${item.status === "found" ? "bg-green-500" : ""}
-              ${item.status === "resolved" ? "bg-gray-500" : ""}`}
-            title={item.title}
-          />
-        </AdvancedMarker>
+          <Popup>
+            {item.title}
+          </Popup>
+        </Marker>
       ))}
-    </Map>
+    </MapContainer>
   );
 }

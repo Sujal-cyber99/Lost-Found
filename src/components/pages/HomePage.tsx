@@ -1,13 +1,15 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import dynamic from "next/dynamic";
 import type { Item, ItemCategory, ItemStatus } from "@/lib/types";
 import { FilterPanel } from "@/components/items/FilterPanel";
 import { ItemsGrid } from "@/components/items/ItemsGrid";
-import { ItemsMap } from "@/components/map/ItemsMap";
 import { Button } from "../ui/button";
 import { Map, List } from "lucide-react";
 import { Card, CardContent } from "../ui/card";
+
+const ItemsMap = dynamic(() => import('@/components/map/ItemsMap').then(m => m.ItemsMap), { ssr: false });
 
 type View = "map" | "list";
 

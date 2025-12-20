@@ -1,6 +1,7 @@
 "use client";
 
-import { Map, AdvancedMarker } from "@vis.gl/react-google-maps";
+import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
+import L from 'leaflet';
 
 type Location = {
   lat: number;
@@ -12,26 +13,39 @@ type LocationPickerProps = {
   onChange: (location: Location) => void;
 };
 
+const pickerIcon = new L.Icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-blue.png',
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
+});
+
+function LocationFinder({ onChange }: { onChange: (location: Location) => void; }) {
+  useMapEvents({
+    click(e) {
+      onChange(e.latlng);
+    },
+  });
+  return null;
+}
+
 export function LocationPicker({ value, onChange }: LocationPickerProps) {
-  const handleMapClick = (e: google.maps.MapMouseEvent) => {
-    if (e.latLng) {
-      onChange({ lat: e.latLng.lat(), lng: e.latLng.lng() });
-    }
-  };
 
   return (
-    <Map
+    <MapContainer
       center={value}
       zoom={12}
-      gestureHandling={"greedy"}
-      disableDefaultUI={true}
-      mapId={"location_picker_map"}
-      onClick={handleMapClick}
-      className="cursor-crosshair"
+      scrollWheelZoom={false}
+      style={{ height: '100%', width: '100%', cursor: 'crosshair' }}
     >
-      <AdvancedMarker position={value}>
-         <div className="h-6 w-6 rounded-full border-2 border-white bg-accent shadow-lg" />
-      </AdvancedMarker>
-    </Map>
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      <Marker position={value} icon={pickerIcon} />
+      <LocationFinder onChange={onChange} />
+    </MapContainer>
   );
 }

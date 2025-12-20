@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import dynamic from 'next/dynamic';
 import { format } from "date-fns";
 import { getItemById } from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ItemsMap } from "@/components/map/ItemsMap";
 import { ItemStatusBadge } from "@/components/items/ItemStatusBadge";
 import {
   Carousel,
@@ -15,6 +15,8 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { MapPin, Calendar, User, Tag } from "lucide-react";
 import { ItemInteraction } from "@/components/items/ItemInteraction";
+
+const ItemsMap = dynamic(() => import('@/components/map/ItemsMap').then(m => m.ItemsMap), { ssr: false });
 
 type ItemPageProps = {
   params: { id: string };
