@@ -15,16 +15,13 @@ service cloud.firestore {
      * @description Controls access to user profile documents.
      * @path /users/{userId}
      * @allow A user can create their own profile.
-     * @allow A user can get or delete their own profile.
-     * @allow A user can update their own profile, but cannot change their points directly.
+     * @allow A user can get, update, or delete their own profile.
      * @deny Users cannot see a list of all users.
      * @deny Users cannot access other users' profiles.
      */
     match /users/{userId} {
-      allow get, delete: if isOwner(userId);
+      allow get, update, delete: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.id == userId;
-      // Allow user to update their own profile, but not their points
-      allow update: if isOwner(userId) && request.resource.data.points == resource.data.points;
       allow list: if false;
     }
 
