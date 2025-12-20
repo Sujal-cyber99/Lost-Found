@@ -16,62 +16,62 @@ export const mockItems: Item[] = [
     status: "lost",
     date: new Date("2024-05-10"),
     images: [PlaceHolderImages[0].imageUrl, PlaceHolderImages[6].imageUrl],
-    location: { lat: 17.785, lng: 83.355 }, // GITAM University, Vizag
+    location: { lat: 17.786, lng: 83.354 }, // GITAM Hospital
     userId: "user-1",
   },
   {
     id: "2",
     title: "Found keys on a silver keyring",
-    description: "Found a set of keys on a silver keyring with a small bottle opener attached. Found on the subway, line A.",
+    description: "Found a set of keys on a silver keyring with a small bottle opener attached. Found near the cricket stadium.",
     category: "personal",
     status: "found",
     date: new Date("2024-05-12"),
     images: [PlaceHolderImages[1].imageUrl],
-    location: { lat: 17.783, lng: 83.352 }, // Near GITAM
+    location: { lat: 17.783, lng: 83.358 }, // GITAM Cricket Stadium
     userId: "user-2",
   },
   {
     id: "3",
     title: "iPhone 13 with cracked screen",
-    description: "Lost my iPhone 13, it has a notable crack on the top left corner of the screen. The case is clear.",
+    description: "Lost my iPhone 13, it has a notable crack on the top left corner of the screen. The case is clear. Last seen near Yendada Road.",
     category: "electronics",
     status: "lost",
     date: new Date("2024-05-15"),
     images: [PlaceHolderImages[2].imageUrl],
-    location: { lat: 17.786, lng: 83.358 }, // Near GITAM
+    location: { lat: 17.784, lng: 83.356 }, // Yendada Road
     userId: "user-2",
   },
   {
     id: "4",
     title: "Found Blue Umbrella",
-    description: "A large blue umbrella was left on a bench in the park. It's in good condition.",
+    description: "A large blue umbrella was left on a bench in the park near the medical college.",
     category: "other",
     status: "found",
     date: new Date("2024-05-18"),
     images: [PlaceHolderImages[3].imageUrl],
-    location: { lat: 17.780, lng: 83.350 }, // Near GITAM
+    location: { lat: 17.787, lng: 83.355 }, // Near Medical College
     userId: "user-1",
   },
   {
     id: "5",
     title: "Lost Teddy Bear",
-    description: "My daughter lost her favorite teddy bear. It's brown with a red ribbon. Last seen at the children's museum.",
+    description: "My daughter lost her favorite teddy bear. It's brown with a red ribbon. Last seen near the library.",
     category: "other",
     status: "lost",
     date: new Date("2024-05-20"),
     images: [PlaceHolderImages[4].imageUrl],
-    location: { lat: 17.788, lng: 83.359 }, // Near GITAM
+    location: { lat: 17.7835, lng: 83.3545 }, // Library area
     userId: "user-1",
   },
   {
     id: "6",
     title: "Found Ray-Ban Sunglasses",
-    description: "Found a pair of Ray-Ban Wayfarer sunglasses on a table at a coffee shop on Main St.",
+    description: "Found a pair of Ray-Ban Wayfarer sunglasses on a table at a coffee shop on campus.",
     category: "personal",
     status: "resolved",
     date: new Date("2024-05-01"),
     images: [PlaceHolderImages[5].imageUrl],
-    location: { lat: 17.784, lng: 83.356 }, // Near GITAM
+    location: { lat: 17.782, lng: 83.353 }, // Near a campus cafe
     userId: "user-2",
   },
 ];

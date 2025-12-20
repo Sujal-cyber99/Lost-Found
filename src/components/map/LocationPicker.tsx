@@ -37,10 +37,10 @@ export function LocationPicker({ value, onChange }: LocationPickerProps) {
   const mapKey = useId();
   const [isClient, setIsClient] = useState(false);
 
-  // Define the bounds for GITAM University
+  // Define the bounds for GITAM University based on the provided image
   const gitamBounds: L.LatLngBoundsExpression = [
-    [17.775, 83.345], // Approx South-West corner
-    [17.795, 83.365], // Approx North-East corner
+    [17.780, 83.350], // Approx South-West corner
+    [17.789, 83.360], // Approx North-East corner
   ];
 
   useEffect(() => {
