@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
-import { getItemsByUserId, updateItemStatus } from "@/lib/api";
+import { updateItemStatus } from "@/lib/api";
 import type { Item, ItemStatus } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,6 +22,8 @@ import { ITEM_STATUSES } from "@/lib/constants";
 import { ItemStatusBadge } from "@/components/items/ItemStatusBadge";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
+import { collection, query, where, getDocs, Timestamp } from "firebase/firestore";
+import { initializeFirebase } from "@/firebase";
 
 export default function ProfilePage() {
   const { user, loading: authLoading } = useAuth();
@@ -39,7 +41,15 @@ export default function ProfilePage() {
 
     const fetchItems = async () => {
       setLoading(true);
-      const userItems = await getItemsByUserId(user.uid);
+      const { firestore } = initializeFirebase();
+      const itemsCol = collection(firestore, "items");
+      const q = query(itemsCol, where("userId", "==", user.uid));
+      const querySnapshot = await getDocs(q);
+      const userItems = querySnapshot.docs.map(doc => {
+          const itemData = doc.data() as Item;
+          const date = itemData.date instanceof Timestamp ? itemData.date.toDate() : new Date(itemData.date);
+          return { ...itemData, id: doc.id, date, location: { lat: itemData.latitude, lng: itemData.longitude } } as Item
+      });
       setItems(userItems);
       setLoading(false);
     };

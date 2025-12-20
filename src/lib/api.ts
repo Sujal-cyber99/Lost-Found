@@ -1,3 +1,4 @@
+
 import { collection, addDoc, getDocs, doc, getDoc, query, where, updateDoc, Timestamp } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
 import type { Item, ItemStatus, ItemCategory, User } from "./types";
@@ -5,36 +6,26 @@ import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 
 
-export async function getUserById(id: string): Promise<User | undefined> {
-  const { firestore } = initializeFirebase();
-  const userDocRef = doc(firestore, "users", id);
-  try {
-    const userDoc = await getDoc(userDocRef);
-    return userDoc.exists() ? userDoc.data() as User : undefined;
-  } catch (error) {
-     errorEmitter.emit(
-        'permission-error',
-        new FirestorePermissionError({
-            path: userDocRef.path,
-            operation: 'get',
-        })
-     );
-     throw error;
-  }
-}
-
 export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'> & { date: Date }): Promise<Item> {
-   const { firestore } = initializeFirebase();
-   const itemsCol = collection(firestore, "items");
+   const { firestore, auth } = initializeFirebase();
    
+   if (!auth.currentUser) {
+        throw new Error("User must be logged in to create an item.");
+   }
+
    const saveData = {
     ...itemData,
     date: Timestamp.fromDate(itemData.date),
     latitude: itemData.location.lat,
     longitude: itemData.location.lng,
+    userId: auth.currentUser.uid,
+    userName: auth.currentUser.displayName || auth.currentUser.email,
+    userAvatarUrl: auth.currentUser.photoURL
    };
    // @ts-ignore
    delete saveData.location;
+
+   const itemsCol = collection(firestore, "items");
 
     try {
         const docRef = await addDoc(itemsCol, saveData);
