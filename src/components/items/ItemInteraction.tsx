@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -29,8 +28,10 @@ export function ItemInteraction({ item }: { item: Item }) {
   const isOwner = user?.uid === item.userId;
 
   const handleContact = () => {
+    const contactName = item.userName || 'the poster';
+    const toastTitle = item.status === 'found' ? `Contacting the person who found it` : `Contacting ${contactName}`;
     toast({
-      title: `Contacting ${item.userName}`,
+      title: toastTitle,
       description: `This is a mock action. In a real app, this would trigger a notification or an email.`,
     });
   };
@@ -38,7 +39,7 @@ export function ItemInteraction({ item }: { item: Item }) {
   const handleMarkAsResolved = async () => {
     setLoading(true);
     try {
-      updateItemStatus(item.id, 'resolved');
+      await updateItemStatus(item.id, 'resolved');
       toast({
         title: "Item Resolved!",
         description: "You've marked this item as resolved."
@@ -57,6 +58,8 @@ export function ItemInteraction({ item }: { item: Item }) {
   };
 
   if (!user || item.status === 'resolved') return null;
+  
+  const buttonText = item.status === 'found' ? 'Contact the person who found' : 'Contact Owner';
 
   return (
     <div className="pt-6">
@@ -83,7 +86,7 @@ export function ItemInteraction({ item }: { item: Item }) {
         </AlertDialog>
       ) : (
         <Button className="w-full" variant="secondary" onClick={handleContact}>
-          Contact Owner
+          {buttonText}
         </Button>
       )}
     </div>
