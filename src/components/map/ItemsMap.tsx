@@ -1,7 +1,7 @@
 "use client";
 
-import { useId } from "react";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { useId, useEffect } from "react";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import type { Item } from "@/lib/types";
 import { useRouter } from "next/navigation";
 import L from 'leaflet';
@@ -35,14 +35,25 @@ const iconResolved = new L.Icon({
     shadowSize: [41, 41]
 });
 
+function RecenterMap({ items }: { items: Item[] }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!items || items.length === 0) return;
+    
+    if (items.length === 1) {
+      map.setView([items[0].location.lat, items[0].location.lng], 16);
+      return;
+    }
+
+    const bounds = L.latLngBounds(items.map(item => [item.location.lat, item.location.lng]));
+    map.fitBounds(bounds, { padding: [50, 50] });
+  }, [items, map]);
+  return null;
+}
+
 export function ItemsMap({ items }: { items: Item[] }) {
   const router = useRouter();
   const mapKey = useId();
-  
-  const gitamBounds: L.LatLngBoundsExpression = [
-    [17.78, 83.37], // Southwest corner
-    [17.795, 83.385], // Northeast corner
-  ];
   
   const gitamCenter: [number, number] = [17.787, 83.377];
 
@@ -54,16 +65,14 @@ export function ItemsMap({ items }: { items: Item[] }) {
       default: return iconResolved;
     }
   }
-
+  
   return (
     <MapContainer 
       key={mapKey} 
       center={gitamCenter} 
-      zoom={16} 
+      zoom={15} 
       scrollWheelZoom={false} 
       style={{ height: '100%', width: '100%' }}
-      maxBounds={gitamBounds}
-      minZoom={14}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -85,6 +94,7 @@ export function ItemsMap({ items }: { items: Item[] }) {
           </Popup>
         </Marker>
       ))}
+       <RecenterMap items={items} />
     </MapContainer>
   );
 }
