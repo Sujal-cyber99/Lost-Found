@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import type { Item } from "@/lib/types";
 import { useRouter } from "next/navigation";
@@ -37,13 +37,21 @@ const iconResolved = new L.Icon({
 
 function MapUpdater({ center }: { center: [number, number] }) {
   const map = useMap();
-  map.setView(center, map.getZoom());
+  useEffect(() => {
+    map.setView(center, 15);
+  }, [center, map]);
   return null;
 }
 
 export function ItemsMap({ items }: { items: Item[] }) {
   const router = useRouter();
   const mapKey = useId();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   if (!items || items.length === 0) {
     return (
@@ -65,28 +73,32 @@ export function ItemsMap({ items }: { items: Item[] }) {
   }
 
   return (
-    <MapContainer key={mapKey} center={center} zoom={12} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <MapUpdater center={center} />
-      {items.map((item) => (
-        <Marker
-          key={item.id}
-          position={[item.location.lat, item.location.lng]}
-          icon={getIcon(item.status)}
-          eventHandlers={{
-            click: () => {
-              router.push(`/items/${item.id}`)
-            },
-          }}
-        >
-          <Popup>
-            {item.title}
-          </Popup>
-        </Marker>
-      ))}
-    </MapContainer>
+     <>
+      {isClient && (
+        <MapContainer key={mapKey} center={center} zoom={15} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          <MapUpdater center={center} />
+          {items.map((item) => (
+            <Marker
+              key={item.id}
+              position={[item.location.lat, item.location.lng]}
+              icon={getIcon(item.status)}
+              eventHandlers={{
+                click: () => {
+                  router.push(`/items/${item.id}`)
+                },
+              }}
+            >
+              <Popup>
+                {item.title}
+              </Popup>
+            </Marker>
+          ))}
+        </MapContainer>
+      )}
+    </>
   );
 }

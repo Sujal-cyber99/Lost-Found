@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -35,21 +35,30 @@ function LocationFinder({ onChange }: { onChange: (location: Location) => void; 
 
 export function LocationPicker({ value, onChange }: LocationPickerProps) {
   const mapKey = useId();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
-    <MapContainer
-      key={mapKey}
-      center={value}
-      zoom={12}
-      scrollWheelZoom={false}
-      style={{ height: '100%', width: '100%', cursor: 'crosshair' }}
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <Marker position={value} icon={pickerIcon} />
-      <LocationFinder onChange={onChange} />
-    </MapContainer>
+    <>
+      {isClient && (
+        <MapContainer
+          key={mapKey}
+          center={value}
+          zoom={15}
+          scrollWheelZoom={false}
+          style={{ height: '100%', width: '100%', cursor: 'crosshair' }}
+        >
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          <Marker position={value} icon={pickerIcon} />
+          <LocationFinder onChange={onChange} />
+        </MapContainer>
+      )}
+    </>
   );
 }
