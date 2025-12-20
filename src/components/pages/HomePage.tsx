@@ -84,8 +84,8 @@ export function HomePage() {
     // Sort by date descending (newest first)
     items.sort((a, b) => b.date.getTime() - a.date.getTime());
     
-    // show the top 50 items
-    return items.slice(0, 50);
+    // show all items except the last 9
+    return items.slice(0, -9);
 
   }, [filters, initialItems]);
   
