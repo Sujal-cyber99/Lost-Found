@@ -1,3 +1,4 @@
+
 import type { PlaceHolderImages } from "./placeholder-images";
 import type { User as FirebaseUser } from 'firebase/auth';
 
@@ -23,6 +24,8 @@ export type Item = {
     lat: number;
     lng: number;
   };
+  latitude: number;
+  longitude: number;
   userId: string;
   user?: User;
 };

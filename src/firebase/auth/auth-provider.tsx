@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -15,9 +16,10 @@ import { doc, setDoc } from "firebase/firestore";
 import { useFirebase } from "@/firebase/provider";
 import { AuthContext, AuthContextType } from "@/hooks/use-auth";
 import type { FirebaseUser } from "@/lib/types";
+import { initializeFirebase as getFirebase } from "@/firebase";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const { auth, firestore } = useFirebase();
+  const { auth, firestore } = getFirebase();
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [loading, setLoading] = useState(true);
 

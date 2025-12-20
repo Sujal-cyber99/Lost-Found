@@ -1,8 +1,9 @@
+
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import dynamic from "next/dynamic";
@@ -31,10 +32,11 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { CalendarIcon, Loader2 } from "lucide-react";
+import { CalendarIcon, Loader2, Image as ImageIcon, X } from "lucide-react";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
+import Image from "next/image";
 
 const LocationPicker = dynamic(() => import("@/components/map/LocationPicker").then(mod => mod.LocationPicker), {
   ssr: false,
@@ -52,6 +54,7 @@ const formSchema = z.object({
     lat: z.number(),
     lng: z.number(),
   }),
+  images: z.array(z.string()).max(3, "You can upload a maximum of 3 images.").optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -61,6 +64,7 @@ export default function PostItemPage() {
   const { user, loading: authLoading } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [imagePreviews, setImagePreviews] = useState<string[]>([]);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -71,8 +75,48 @@ export default function PostItemPage() {
       status: "lost",
       date: new Date(),
       location: { lat: 17.785, lng: 83.355 },
+      images: [],
     },
   });
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (files) {
+      const newPreviews: string[] = [];
+      const newImageFiles: string[] = [];
+      const totalImages = imagePreviews.length + files.length;
+
+      if (totalImages > 3) {
+        toast({
+          variant: "destructive",
+          title: "Too many images",
+          description: "You can only upload a maximum of 3 images.",
+        });
+        return;
+      }
+
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const result = reader.result as string;
+          newPreviews.push(result);
+          newImageFiles.push(result);
+          if (newPreviews.length === files.length) {
+            const updatedPreviews = [...imagePreviews, ...newPreviews];
+            setImagePreviews(updatedPreviews);
+            form.setValue("images", updatedPreviews);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  };
+  
+  const removeImage = (index: number) => {
+    const updatedPreviews = imagePreviews.filter((_, i) => i !== index);
+    setImagePreviews(updatedPreviews);
+    form.setValue("images", updatedPreviews);
+  };
 
   const onSubmit = async (data: FormData) => {
     if (!user) {
@@ -87,8 +131,8 @@ export default function PostItemPage() {
     try {
       await createItem({
         ...data,
-        images: ["https://picsum.photos/seed/newitem/600/400"],
-        userId: user.id,
+        images: data.images?.length ? data.images : ["https://picsum.photos/seed/newitem/600/400"],
+        userId: user.uid,
       });
       toast({
         title: "Success!",
@@ -96,6 +140,7 @@ export default function PostItemPage() {
       });
       router.push("/profile");
     } catch (error) {
+        console.error("Failed to create item:", error);
       toast({
         variant: "destructive",
         title: "Error",
@@ -194,6 +239,49 @@ export default function PostItemPage() {
                     <FormControl>
                       <Textarea placeholder="Provide as much detail as possible..." {...field} rows={5} />
                     </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+               <FormField
+                control={form.control}
+                name="images"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Images (up to 3)</FormLabel>
+                     <FormControl>
+                        <div className="flex items-center gap-4">
+                           {imagePreviews.map((src, index) => (
+                            <div key={index} className="relative w-24 h-24 rounded-md overflow-hidden">
+                                <Image src={src} alt={`Preview ${index + 1}`} fill className="object-cover" />
+                                <Button
+                                    type="button"
+                                    variant="destructive"
+                                    size="icon"
+                                    className="absolute top-1 right-1 h-6 w-6"
+                                    onClick={() => removeImage(index)}
+                                >
+                                    <X className="h-4 w-4" />
+                                </Button>
+                            </div>
+                           ))}
+                           {imagePreviews.length < 3 && (
+                             <Label htmlFor="image-upload" className="flex flex-col items-center justify-center w-24 h-24 border-2 border-dashed rounded-md cursor-pointer hover:bg-muted">
+                               <ImageIcon className="h-8 w-8 text-muted-foreground" />
+                               <span className="text-xs text-muted-foreground">Upload</span>
+                               <Input 
+                                 id="image-upload"
+                                 type="file"
+                                 multiple
+                                 accept="image/png, image/jpeg, image/webp"
+                                 className="sr-only"
+                                 onChange={handleImageChange}
+                               />
+                             </Label>
+                           )}
+                        </div>
+                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}

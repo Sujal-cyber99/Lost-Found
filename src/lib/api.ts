@@ -1,86 +1,41 @@
-import { mockItems, mockUsers } from "./mock-data";
+
+import { collection, addDoc, getDocs, doc, getDoc, query, where, updateDoc, Timestamp } from 'firebase/firestore';
+import { initializeFirebase } from '@/firebase';
 import type { Item, ItemStatus, ItemCategory, User } from "./types";
 
-// Simulate network delay
-const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
-
-export async function getItems(filters?: {
-  query?: string;
-  category?: ItemCategory | "all";
-  status?: ItemStatus | "all";
-}): Promise<Item[]> {
-  await delay(200);
-  
-  let items = mockItems.map(item => ({
-    ...item,
-    user: mockUsers.find(u => u.id === item.userId),
-  }));
-
-  if (!filters) {
-    return items;
-  }
-
-  if (filters.query) {
-    const lowercasedQuery = filters.query.toLowerCase();
-    items = items.filter(item => 
-      item.title.toLowerCase().includes(lowercasedQuery) ||
-      item.description.toLowerCase().includes(lowercasedQuery)
-    );
-  }
-
-  if (filters.category && filters.category !== "all") {
-    items = items.filter(item => item.category === filters.category);
-  }
-
-  if (filters.status && filters.status !== "all") {
-    items = items.filter(item => item.status === filters.status);
-  }
-
-  return items;
-}
-
-export async function getItemById(id: string): Promise<Item | undefined> {
-  await delay(200);
-  const item = mockItems.find(item => item.id === id);
-  if (item) {
-    return {
-      ...item,
-      user: mockUsers.find(u => u.id === item.userId),
-    };
-  }
-  return undefined;
-}
+// This function can remain as it doesn't depend on an initialized client-side firestore instance.
+// However, for consistency, we'll get firestore inside the functions that need it.
 
 export async function getUserById(id: string): Promise<User | undefined> {
-  await delay(100);
-  return mockUsers.find(user => user.id === id);
+  const { firestore } = initializeFirebase();
+  const userDocRef = doc(firestore, "users", id);
+  const userDoc = await getDoc(userDocRef);
+  return userDoc.exists() ? userDoc.data() as User : undefined;
 }
 
-export async function getItemsByUserId(userId: string): Promise<Item[]> {
-  await delay(200);
-  return mockItems.filter(item => item.userId === userId);
-}
-
-export async function createItem(itemData: Omit<Item, 'id' | 'user'>): Promise<Item> {
-  await delay(500);
-  const newItem: Item = {
-    id: String(mockItems.length + 1),
+export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'> & { date: Date, userId: string, images: string[] }): Promise<Item> {
+   const { firestore } = initializeFirebase();
+   const itemsCol = collection(firestore, "items");
+   
+   const saveData = {
     ...itemData,
-    user: mockUsers.find(u => u.id === itemData.userId),
-  };
-  mockItems.unshift(newItem);
-  return newItem;
+    date: Timestamp.fromDate(itemData.date),
+    latitude: itemData.location.lat,
+    longitude: itemData.location.lng,
+   };
+   // @ts-ignore
+   delete saveData.location;
+
+
+   const docRef = await addDoc(itemsCol, saveData);
+   return {
+     id: docRef.id,
+     ...itemData,
+   };
 }
 
-export async function updateItemStatus(itemId: string, status: ItemStatus): Promise<Item | undefined> {
-  await delay(300);
-  const itemIndex = mockItems.findIndex(item => item.id === itemId);
-  if (itemIndex > -1) {
-    mockItems[itemIndex].status = status;
-    return {
-      ...mockItems[itemIndex],
-      user: mockUsers.find(u => u.id === mockItems[itemIndex].userId),
-    };
-  }
-  return undefined;
+export async function updateItemStatus(itemId: string, status: ItemStatus): Promise<void> {
+  const { firestore } = initializeFirebase();
+  const itemDocRef = doc(firestore, "items", itemId);
+  await updateDoc(itemDocRef, { status });
 }

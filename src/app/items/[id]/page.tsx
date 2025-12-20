@@ -1,7 +1,13 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { format } from "date-fns";
-import { getItemById } from "@/lib/api";
+import { doc, getDoc, Timestamp } from "firebase/firestore";
+import { initializeFirebase } from "@/firebase";
+import { getUserById } from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ItemStatusBadge } from "@/components/items/ItemStatusBadge";
 import {
@@ -12,19 +18,57 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Separator } from "@/components/ui/separator";
-import { MapPin, Calendar, User, Tag } from "lucide-react";
+import { MapPin, Calendar, User, Tag, Loader2 } from "lucide-react";
 import { ItemInteraction } from "@/components/items/ItemInteraction";
 import { ItemsMap } from "@/components/map/ItemsMap";
+import type { Item } from "@/lib/types";
 
 type ItemPageProps = {
   params: { id: string };
 };
 
-export default async function ItemPage({ params }: ItemPageProps) {
-  const item = await getItemById(params.id);
+export default function ItemPage({ params }: ItemPageProps) {
+  const [item, setItem] = useState<Item | null>(null);
+  const [loading, setLoading] = useState(true);
 
+  useEffect(() => {
+    const fetchItem = async () => {
+      const { firestore } = initializeFirebase();
+      const itemDocRef = doc(firestore, "items", params.id);
+      const itemDoc = await getDoc(itemDocRef);
+
+      if (itemDoc.exists()) {
+        const itemData = itemDoc.data() as Item;
+        const user = await getUserById(itemData.userId);
+        const date = itemData.date instanceof Timestamp ? itemData.date.toDate() : new Date(itemData.date);
+        setItem({ 
+          ...itemData, 
+          id: itemDoc.id, 
+          date, 
+          user,
+          location: { lat: itemData.latitude, lng: itemData.longitude }
+        });
+      } else {
+        notFound();
+      }
+      setLoading(false);
+    };
+
+    if (params.id) {
+      fetchItem();
+    }
+  }, [params.id]);
+
+  if (loading) {
+     return (
+      <div className="flex justify-center items-center h-64">
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+  
   if (!item) {
-    notFound();
+    return notFound();
   }
 
   return (

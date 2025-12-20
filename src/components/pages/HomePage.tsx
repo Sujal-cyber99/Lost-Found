@@ -1,12 +1,17 @@
+
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import dynamic from "next/dynamic";
+import { collection, getDocs, Timestamp } from "firebase/firestore";
+import { initializeFirebase } from "@/firebase";
+import { getUserById } from "@/lib/api";
 import type { Item, ItemCategory, ItemStatus } from "@/lib/types";
 import { FilterPanel } from "@/components/items/FilterPanel";
 import { Card, CardContent } from "../ui/card";
 import { Skeleton } from "../ui/skeleton";
 import { ItemRowCard } from "../items/ItemRowCard";
+import { Loader2 } from "lucide-react";
 
 const ItemsMap = dynamic(() => import("@/components/map/ItemsMap").then(mod => mod.ItemsMap), {
   ssr: false,
@@ -14,12 +19,38 @@ const ItemsMap = dynamic(() => import("@/components/map/ItemsMap").then(mod => m
 });
 
 
-export function HomePage({ initialItems }: { initialItems: Item[] }) {
+export function HomePage() {
+  const [initialItems, setInitialItems] = useState<Item[]>([]);
+  const [loading, setLoading] = useState(true);
+
   const [filters, setFilters] = useState({
     query: "",
     category: "all" as ItemCategory | "all",
     status: "all" as ItemStatus | "all",
   });
+
+  useEffect(() => {
+    const fetchItems = async () => {
+      const { firestore } = initializeFirebase();
+      const itemsCol = collection(firestore, "items");
+      const querySnapshot = await getDocs(itemsCol);
+      const items = await Promise.all(querySnapshot.docs.map(async (doc) => {
+        const itemData = doc.data() as Item;
+        const user = await getUserById(itemData.userId);
+        const date = itemData.date instanceof Timestamp ? itemData.date.toDate() : new Date(itemData.date);
+        return { 
+          ...itemData, 
+          id: doc.id, 
+          date, 
+          user, 
+          location: { lat: itemData.latitude, lng: itemData.longitude }
+        };
+      }));
+      setInitialItems(items);
+      setLoading(false);
+    }
+    fetchItems();
+  }, []);
 
   const filteredItems = useMemo(() => {
     return initialItems.filter((item) => {
@@ -36,6 +67,14 @@ export function HomePage({ initialItems }: { initialItems: Item[] }) {
       return queryMatch && categoryMatch && statusMatch;
     });
   }, [filters, initialItems]);
+  
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-[calc(100vh-8rem)]">
+        <Loader2 className="h-16 w-16 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-8rem)]">
