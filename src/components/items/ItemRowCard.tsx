@@ -9,12 +9,14 @@ import {
 import { ItemStatusBadge } from "./ItemStatusBadge";
 
 export function ItemRowCard({ item }: { item: Item }) {
+  const imageUrl = item.imageUrls && item.imageUrls.length > 0 ? item.imageUrls[0] : "https://picsum.photos/seed/placeholder/200/200";
+
   return (
     <Card className="overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-lg">
         <Link href={`/items/${item.id}`} className="flex items-center gap-4">
             <div className="relative h-24 w-24 flex-shrink-0">
                 <Image
-                src={item.imageUrls[0]}
+                src={imageUrl}
                 alt={item.title}
                 fill
                 className="object-cover"
