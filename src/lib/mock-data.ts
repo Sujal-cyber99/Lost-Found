@@ -16,7 +16,7 @@ export const mockItems: Item[] = [
     status: "lost",
     date: new Date("2024-05-10"),
     images: [PlaceHolderImages[0].imageUrl, PlaceHolderImages[6].imageUrl],
-    location: { lat: 17.78427, lng: 83.3785 },
+    location: { lat: 17.78272, lng: 83.3785 },
     userId: "user-1",
   },
   {
@@ -27,7 +27,7 @@ export const mockItems: Item[] = [
     status: "found",
     date: new Date("2024-05-12"),
     images: [PlaceHolderImages[1].imageUrl],
-    location: { lat: 17.78527, lng: 83.3765 },
+    location: { lat: 17.78347, lng: 83.3765 },
     userId: "user-2",
   },
   {
@@ -38,7 +38,7 @@ export const mockItems: Item[] = [
     status: "lost",
     date: new Date("2024-05-15"),
     images: [PlaceHolderImages[2].imageUrl],
-    location: { lat: 17.78627, lng: 83.3795 },
+    location: { lat: 17.78412, lng: 83.3795 },
     userId: "user-2",
   },
   {
@@ -49,7 +49,7 @@ export const mockItems: Item[] = [
     status: "found",
     date: new Date("2024-05-18"),
     images: [PlaceHolderImages[3].imageUrl],
-    location: { lat: 17.78377, lng: 83.3805 },
+    location: { lat: 17.78187, lng: 83.3805 },
     userId: "user-1",
   },
   {
@@ -60,7 +60,7 @@ export const mockItems: Item[] = [
     status: "lost",
     date: new Date("2024-05-20"),
     images: [PlaceHolderImages[4].imageUrl],
-    location: { lat: 17.78577, lng: 83.3775 },
+    location: { lat: 17.78312, lng: 83.3775 },
     userId: "user-1",
   },
   {
@@ -71,7 +71,7 @@ export const mockItems: Item[] = [
     status: "resolved",
     date: new Date("2024-05-01"),
     images: [PlaceHolderImages[5].imageUrl],
-    location: { lat: 17.78327, lng: 83.3760 },
+    location: { lat: 17.78147, lng: 83.3760 },
     userId: "user-2",
   },
 ];
