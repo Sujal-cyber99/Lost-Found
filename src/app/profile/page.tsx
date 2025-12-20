@@ -116,7 +116,7 @@ export default function ProfilePage() {
           <CardHeader>
             <CardTitle>No Items Posted Yet</CardTitle>
             <CardDescription>You haven&apos;t posted any lost or found items.</CardDescription>
-          </Header>
+          </CardHeader>
           <CardContent>
             <Button asChild>
               <Link href="/items/post">Post Your First Item</Link>
