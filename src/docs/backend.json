@@ -93,11 +93,16 @@
         "avatarUrl": {
           "type": "string",
           "description": "URL of the user's avatar image."
+        },
+        "points": {
+            "type": "number",
+            "description": "The user's wallet points."
         }
       },
       "required": [
         "id",
-        "email"
+        "email",
+        "points"
       ]
     }
   },

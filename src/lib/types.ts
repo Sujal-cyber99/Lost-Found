@@ -7,6 +7,7 @@ export type User = {
   name: string;
   email: string;
   avatarUrl?: string;
+  points: number;
 };
 
 export type ItemCategory = "electronics" | "personal" | "clothing" | "other";

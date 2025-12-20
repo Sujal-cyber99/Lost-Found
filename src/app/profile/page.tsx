@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { updateItemStatus } from "@/lib/api";
-import type { Item, ItemStatus } from "@/lib/types";
+import type { Item, ItemStatus, User } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2 } from "lucide-react";
+import { Award, Loader2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { format } from "date-fns";
@@ -22,7 +22,7 @@ import { ITEM_STATUSES } from "@/lib/constants";
 import { ItemStatusBadge } from "@/components/items/ItemStatusBadge";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
-import { collection, query, where, getDocs, Timestamp } from "firebase/firestore";
+import { collection, query, where, getDocs, Timestamp, doc, getDoc } from "firebase/firestore";
 import { initializeFirebase } from "@/firebase";
 
 export default function ProfilePage() {
@@ -30,6 +30,7 @@ export default function ProfilePage() {
   const router = useRouter();
   const { toast } = useToast();
   const [items, setItems] = useState<Item[]>([]);
+  const [userData, setUserData] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -39,9 +40,18 @@ export default function ProfilePage() {
       return;
     }
 
-    const fetchItems = async () => {
+    const fetchData = async () => {
       setLoading(true);
       const { firestore } = initializeFirebase();
+      
+      // Fetch user data
+      const userDocRef = doc(firestore, "users", user.uid);
+      const userDoc = await getDoc(userDocRef);
+      if (userDoc.exists()) {
+        setUserData(userDoc.data() as User);
+      }
+
+      // Fetch user items
       const itemsCol = collection(firestore, "items");
       const q = query(itemsCol, where("userId", "==", user.uid));
       const querySnapshot = await getDocs(q);
@@ -54,7 +64,7 @@ export default function ProfilePage() {
       setLoading(false);
     };
 
-    fetchItems();
+    fetchData();
   }, [user, authLoading, router]);
 
   const handleStatusChange = async (itemId: string, status: ItemStatus) => {
@@ -87,7 +97,13 @@ export default function ProfilePage() {
     <div className="container mx-auto py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl font-headline">My Profile</h1>
-        <p className="text-muted-foreground mt-2">Manage your posted items.</p>
+        {userData && (
+            <div className="mt-4 inline-flex items-center justify-center bg-accent/20 text-accent-foreground p-2 px-4 rounded-full">
+                <Award className="mr-2 h-5 w-5 text-accent" />
+                <span className="font-bold text-lg">{userData.points}</span>
+                <span className="ml-1 text-sm">Points</span>
+            </div>
+        )}
       </div>
 
       {items.length === 0 ? (
@@ -104,6 +120,7 @@ export default function ProfilePage() {
         </Card>
       ) : (
         <div className="space-y-6">
+          <h2 className="text-2xl font-headline">My Posted Items</h2>
           {items.map(item => (
             <Card key={item.id} className="flex flex-col md:flex-row items-center">
               <Link href={`/items/${item.id}`} className="block w-full md:w-48 h-48 md:h-full flex-shrink-0">
@@ -131,6 +148,7 @@ export default function ProfilePage() {
                     <Select
                       value={item.status}
                       onValueChange={(value: ItemStatus) => handleStatusChange(item.id, value)}
+                      disabled={item.status === 'resolved'}
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Change status" />

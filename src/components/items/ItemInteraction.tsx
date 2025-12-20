@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -5,7 +6,7 @@ import { useAuth } from "@/hooks/use-auth";
 import type { Item } from "@/lib/types";
 import { Button } from "../ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { updateItemStatus } from "@/lib/api";
+import { updateItemStatus, awardPointsToUser } from "@/lib/api";
 import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
@@ -37,12 +38,14 @@ export function ItemInteraction({ item }: { item: Item }) {
   };
 
   const handleMarkAsResolved = async () => {
+    if (!user) return;
     setLoading(true);
     try {
       await updateItemStatus(item.id, 'resolved');
+      awardPointsToUser(user.uid, 100);
       toast({
         title: "Item Resolved!",
-        description: "You've marked this item as resolved."
+        description: "You've marked this item as resolved and earned 100 points."
       });
       router.refresh();
     } catch {
@@ -74,7 +77,7 @@ export function ItemInteraction({ item }: { item: Item }) {
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
               <AlertDialogDescription>
-                This action will mark the item as resolved and cannot be undone.
+                This action will mark the item as resolved and cannot be undone. You will be awarded 100 points.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

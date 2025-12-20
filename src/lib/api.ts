@@ -1,5 +1,5 @@
 
-import { collection, addDoc, getDocs, doc, getDoc, query, where, updateDoc, Timestamp } from 'firebase/firestore';
+import { collection, addDoc, getDocs, doc, getDoc, query, where, updateDoc, Timestamp, increment } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
 import type { Item, ItemStatus, ItemCategory, User } from "./types";
 import { errorEmitter } from '@/firebase/error-emitter';
@@ -63,4 +63,21 @@ export function updateItemStatus(itemId: string, status: ItemStatus) {
         })
      );
   });
+}
+
+export function awardPointsToUser(userId: string, points: number) {
+    const { firestore } = initializeFirebase();
+    const userDocRef = doc(firestore, "users", userId);
+    const data = { points: increment(points) };
+
+    updateDoc(userDocRef, data).catch(error => {
+        errorEmitter.emit(
+            'permission-error',
+            new FirestorePermissionError({
+                path: userDocRef.path,
+                operation: 'update',
+                requestResourceData: data,
+            })
+        );
+    });
 }
