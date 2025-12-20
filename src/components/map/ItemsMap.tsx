@@ -4,6 +4,8 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import type { Item } from "@/lib/types";
 import { useRouter } from "next/navigation";
 import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+
 
 const iconLost = new L.Icon({
     iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
