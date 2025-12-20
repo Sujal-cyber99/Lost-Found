@@ -20,8 +20,8 @@ export const buildings: Building[] = [
   },
   {
     id: 'stadium',
-    name: 'Cricket Stadium',
-    location: { lat: 17.7925, lng: 83.377 },
+    name: 'GITAM Cricket Stadium',
+    location: { lat: 17.7831, lng: 83.3708 },
   },
   {
     id: 'food',
