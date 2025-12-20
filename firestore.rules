@@ -29,7 +29,7 @@ service cloud.firestore {
      * @description Controls access to the public collection of lost and found items.
      * @path /items/{itemId}
      * @allow Anyone can read the list of items and individual item details for the app to function.
-     * @allow Signed-in users can create new items.
+     * @allow Signed-in users can create new items, as long as they set their own userId.
      * @allow The user who created an item can update or delete it.
      */
     match /items/{itemId} {
