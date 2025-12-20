@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import dynamic from "next/dynamic";
-import { collection, getDocs, Timestamp } from "firebase/firestore";
+import { collection, getDocs, Timestamp, query, orderBy } from "firebase/firestore";
 import { initializeFirebase } from "@/firebase";
 import type { Item, ItemCategory, ItemStatus } from "@/lib/types";
 import { FilterPanel } from "@/components/items/FilterPanel";
@@ -34,7 +34,8 @@ export function HomePage() {
       try {
         const { firestore } = initializeFirebase();
         const itemsCol = collection(firestore, "items");
-        const querySnapshot = await getDocs(itemsCol);
+        const q = query(itemsCol, orderBy("date", "desc"));
+        const querySnapshot = await getDocs(q);
         const fetchedItems = querySnapshot.docs.map((doc) => {
           const data = doc.data();
           const date = data.date instanceof Timestamp ? data.date.toDate() : new Date(data.date);
@@ -66,7 +67,7 @@ export function HomePage() {
   }, []);
 
   const filteredItems = useMemo(() => {
-    return initialItems.filter((item) => {
+    const items = initialItems.filter((item) => {
       const queryMatch =
         filters.query.length > 0
           ? item.title.toLowerCase().includes(filters.query.toLowerCase()) ||
@@ -79,6 +80,13 @@ export function HomePage() {
       
       return queryMatch && categoryMatch && statusMatch;
     });
+
+    // Sort by date descending (newest first)
+    items.sort((a, b) => b.date.getTime() - a.date.getTime());
+    
+    // Remove the last 9 items
+    return items.slice(0, -9);
+
   }, [filters, initialItems]);
   
   if (loading) {
