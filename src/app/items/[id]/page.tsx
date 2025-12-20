@@ -148,7 +148,7 @@ export default function ItemPage({ params }: ItemPageProps) {
             </div>
           </div>
           
-          <div className="h-80 w-full rounded-lg overflow-hidden border">
+          <div className="h-80 w-full rounded-lg overflow-hidden border relative z-10">
             <ItemsMap items={[item]} />
           </div>
           
