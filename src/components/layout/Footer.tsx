@@ -10,9 +10,6 @@ export function Footer() {
             Built by you.
           </p>
         </div>
-        <p className="text-center text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} FindersKeepers Inc. All rights reserved.
-        </p>
       </div>
     </footer>
   );
