@@ -35,21 +35,11 @@ function LocationFinder({ onChange }: { onChange: (location: Location) => void; 
 
 export function LocationPicker({ value, onChange }: LocationPickerProps) {
   const mapKey = useId();
-  const [isClient, setIsClient] = useState(false);
 
-  // Define the bounds for GITAM University based on the provided image
   const gitamBounds: L.LatLngBoundsExpression = [
-    [17.780, 83.350], // Approx South-West corner
-    [17.789, 83.360], // Approx North-East corner
+    [17.780, 83.350],
+    [17.789, 83.360],
   ];
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) {
-    return null;
-  }
 
   return (
     <MapContainer
@@ -58,8 +48,8 @@ export function LocationPicker({ value, onChange }: LocationPickerProps) {
       zoom={16}
       scrollWheelZoom={false}
       style={{ height: '100%', width: '100%', cursor: 'crosshair' }}
-      maxBounds={gitamBounds} // This locks the map view to the defined bounds
-      minZoom={15} // Prevents zooming out too far
+      maxBounds={gitamBounds}
+      minZoom={15}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

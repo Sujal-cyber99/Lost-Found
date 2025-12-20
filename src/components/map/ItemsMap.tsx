@@ -40,8 +40,8 @@ export function ItemsMap({ items }: { items: Item[] }) {
   const mapKey = useId();
   
   const gitamBounds: L.LatLngBoundsExpression = [
-    [17.780, 83.350], // Approx South-West corner
-    [17.789, 83.360], // Approx North-East corner
+    [17.780, 83.350],
+    [17.789, 83.360],
   ];
   
   const gitamCenter: [number, number] = [17.7845, 83.355];
