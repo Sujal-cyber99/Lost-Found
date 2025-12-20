@@ -20,7 +20,7 @@ const ItemsMap = dynamic(() => import("@/components/map/ItemsMap").then(mod => m
 
 export function HomePage() {
   const [initialItems, setInitialItems] = useState<Item[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const [filters, setFilters] = useState({
     query: "",
@@ -29,23 +29,9 @@ export function HomePage() {
   });
 
   useEffect(() => {
-    const fetchItems = async () => {
-      const { firestore } = initializeFirebase();
-      const itemsCol = collection(firestore, "items");
-      const querySnapshot = await getDocs(itemsCol);
-      const items = querySnapshot.docs.map((doc) => {
-        const itemData = doc.data() as Omit<Item, 'date'> & { date: Timestamp };
-        return { 
-          ...itemData, 
-          id: doc.id, 
-          date: itemData.date.toDate(), 
-          location: { lat: itemData.latitude, lng: itemData.longitude }
-        } as Item;
-      });
-      setInitialItems(items);
-      setLoading(false);
-    }
-    fetchItems();
+    // Items are no longer fetched to keep the list empty.
+    setInitialItems([]);
+    setLoading(false);
   }, []);
 
   const filteredItems = useMemo(() => {
