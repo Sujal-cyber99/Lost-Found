@@ -28,13 +28,14 @@ type ItemPageProps = {
 };
 
 export default function ItemPage({ params }: ItemPageProps) {
+  const { id } = params;
   const [item, setItem] = useState<Item | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchItem = async () => {
       const { firestore } = initializeFirebase();
-      const itemDocRef = doc(firestore, "items", params.id);
+      const itemDocRef = doc(firestore, "items", id);
       const itemDoc = await getDoc(itemDocRef);
 
       if (itemDoc.exists()) {
@@ -54,10 +55,10 @@ export default function ItemPage({ params }: ItemPageProps) {
       setLoading(false);
     };
 
-    if (params.id) {
+    if (id) {
       fetchItem();
     }
-  }, [params.id]);
+  }, [id]);
 
   if (loading) {
      return (
