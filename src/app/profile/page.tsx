@@ -51,8 +51,21 @@ export default function ProfilePage() {
         setUserData(userDoc.data() as User);
       }
 
-      // Items are no longer fetched to keep the list empty.
-      setItems([]);
+      // Fetch user's items
+      const itemsCol = collection(firestore, "items");
+      const q = query(itemsCol, where("userId", "==", user.uid));
+      const querySnapshot = await getDocs(q);
+      const userItems = querySnapshot.docs.map(doc => {
+          const itemData = doc.data();
+          const date = itemData.date instanceof Timestamp ? itemData.date.toDate() : new Date(itemData.date);
+          return { 
+            ...itemData, 
+            id: doc.id, 
+            date, 
+            location: { lat: itemData.latitude, lng: itemData.longitude } 
+          } as Item
+      });
+      setItems(userItems);
       setLoading(false);
     };
 
@@ -103,7 +116,7 @@ export default function ProfilePage() {
           <CardHeader>
             <CardTitle>No Items Posted Yet</CardTitle>
             <CardDescription>You haven&apos;t posted any lost or found items.</CardDescription>
-          </CardHeader>
+          </Header>
           <CardContent>
             <Button asChild>
               <Link href="/items/post">Post Your First Item</Link>

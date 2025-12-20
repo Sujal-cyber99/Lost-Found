@@ -29,9 +29,40 @@ export function HomePage() {
   });
 
   useEffect(() => {
-    // Items are no longer fetched to keep the list empty.
-    setInitialItems([]);
-    setLoading(false);
+    const fetchItems = async () => {
+      setLoading(true);
+      try {
+        const { firestore } = initializeFirebase();
+        const itemsCol = collection(firestore, "items");
+        const querySnapshot = await getDocs(itemsCol);
+        const fetchedItems = querySnapshot.docs.map((doc) => {
+          const data = doc.data();
+          const date = data.date instanceof Timestamp ? data.date.toDate() : new Date(data.date);
+          return {
+            id: doc.id,
+            title: data.title,
+            description: data.description,
+            category: data.category,
+            status: data.status,
+            date: date,
+            imageUrls: data.imageUrls || [],
+            location: { lat: data.latitude, lng: data.longitude },
+            latitude: data.latitude,
+            longitude: data.longitude,
+            userId: data.userId,
+            userName: data.userName,
+            contact: data.contact,
+            userAvatarUrl: data.userAvatarUrl,
+          } as Item;
+        });
+        setInitialItems(fetchedItems);
+      } catch (error) {
+        console.error("Error fetching items:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchItems();
   }, []);
 
   const filteredItems = useMemo(() => {
