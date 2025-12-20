@@ -37,16 +37,16 @@ export function LocationPicker({ value, onChange }: LocationPickerProps) {
   const mapKey = useId();
 
   const gitamBounds: L.LatLngBoundsExpression = [
-    [17.775, 83.365], // Southwest corner
-    [17.790, 83.385], // Northeast corner
+    [17.78, 83.37], // Southwest corner
+    [17.795, 83.385], // Northeast corner
   ];
   
-  const gitamCenter: [number, number] = [17.783, 83.375];
+  const gitamCenter: [number, number] = [17.787, 83.377];
 
   return (
     <MapContainer
       key={mapKey}
-      center={value.lat ? value : gitamCenter}
+      center={value.lat && value.lng ? value : gitamCenter}
       zoom={16}
       scrollWheelZoom={false}
       style={{ height: '100%', width: '100%', cursor: 'crosshair' }}

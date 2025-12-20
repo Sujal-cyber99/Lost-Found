@@ -47,11 +47,11 @@ export function ItemsMap({ items }: { items: Item[] }) {
   const mapKey = useId();
   
   const gitamBounds: L.LatLngBoundsExpression = [
-    [17.785, 83.375], // Southwest corner
+    [17.78, 83.37], // Southwest corner
     [17.795, 83.385], // Northeast corner
   ];
   
-  const gitamCenter: [number, number] = [17.79, 83.38];
+  const gitamCenter: [number, number] = [17.787, 83.377];
 
   const getIcon = (status: Item['status']) => {
     switch (status) {
