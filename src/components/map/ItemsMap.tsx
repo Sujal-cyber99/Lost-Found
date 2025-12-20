@@ -51,7 +51,7 @@ export function ItemsMap({ items }: { items: Item[] }) {
     );
   }
   
-  const center: [number, number] = items.length > 0 ? [items[0].location.lat, items[0].location.lng] : [40.7128, -74.0060];
+  const center: [number, number] = items.length > 0 ? [items[0].location.lat, items[0].location.lng] : [17.785, 83.355];
 
   const getIcon = (status: Item['status']) => {
     switch (status) {
@@ -63,7 +63,7 @@ export function ItemsMap({ items }: { items: Item[] }) {
   }
 
   return (
-    <MapContainer key={`${center[0]}-${center[1]}`} center={center} zoom={9} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
+    <MapContainer center={center} zoom={9} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
