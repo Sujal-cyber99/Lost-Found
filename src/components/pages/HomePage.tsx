@@ -5,7 +5,6 @@ import { useState, useMemo, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { collection, getDocs, Timestamp } from "firebase/firestore";
 import { initializeFirebase } from "@/firebase";
-import { getUserById } from "@/lib/api";
 import type { Item, ItemCategory, ItemStatus } from "@/lib/types";
 import { FilterPanel } from "@/components/items/FilterPanel";
 import { Card, CardContent } from "../ui/card";
@@ -34,18 +33,15 @@ export function HomePage() {
       const { firestore } = initializeFirebase();
       const itemsCol = collection(firestore, "items");
       const querySnapshot = await getDocs(itemsCol);
-      const items = await Promise.all(querySnapshot.docs.map(async (doc) => {
-        const itemData = doc.data() as Item;
-        const user = await getUserById(itemData.userId);
-        const date = itemData.date instanceof Timestamp ? itemData.date.toDate() : new Date(itemData.date);
+      const items = querySnapshot.docs.map((doc) => {
+        const itemData = doc.data() as Omit<Item, 'date'> & { date: Timestamp };
         return { 
           ...itemData, 
           id: doc.id, 
-          date, 
-          user, 
+          date: itemData.date.toDate(), 
           location: { lat: itemData.latitude, lng: itemData.longitude }
-        };
-      }));
+        } as Item;
+      });
       setInitialItems(items);
       setLoading(false);
     }

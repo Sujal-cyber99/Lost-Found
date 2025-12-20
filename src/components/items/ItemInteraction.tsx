@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -29,8 +30,8 @@ export function ItemInteraction({ item }: { item: Item }) {
 
   const handleContact = () => {
     toast({
-      title: `Contacting ${item.user?.name}`,
-      description: `An email has been sent to ${item.user?.email}. This is a mock action.`,
+      title: `Contacting ${item.userName}`,
+      description: `This is a mock action. In a real app, this would trigger a notification or an email.`,
     });
   };
 

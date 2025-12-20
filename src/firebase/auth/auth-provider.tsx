@@ -41,6 +41,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       id: user.uid,
       email: user.email,
       name: name || user.displayName || user.email,
+      avatarUrl: user.photoURL || `https://i.pravatar.cc/150?u=${user.uid}`,
     };
     
     setDoc(userRef, userData, { merge: true }).catch((error) => {

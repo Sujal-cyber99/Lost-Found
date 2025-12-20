@@ -7,7 +7,6 @@ import Image from "next/image";
 import { format } from "date-fns";
 import { doc, getDoc, Timestamp } from "firebase/firestore";
 import { initializeFirebase } from "@/firebase";
-import { getUserById } from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ItemStatusBadge } from "@/components/items/ItemStatusBadge";
 import {
@@ -39,14 +38,12 @@ export default function ItemPage({ params }: ItemPageProps) {
       const itemDoc = await getDoc(itemDocRef);
 
       if (itemDoc.exists()) {
-        const itemData = itemDoc.data() as Item;
-        const user = await getUserById(itemData.userId);
-        const date = itemData.date instanceof Timestamp ? itemData.date.toDate() : new Date(itemData.date);
+        const itemData = itemDoc.data() as Omit<Item, 'date'> & { date: Timestamp };
+        const date = itemData.date.toDate();
         setItem({ 
           ...itemData, 
           id: itemDoc.id, 
           date, 
-          user,
           location: { lat: itemData.latitude, lng: itemData.longitude }
         });
       } else {
@@ -131,7 +128,7 @@ export default function ItemPage({ params }: ItemPageProps) {
               </div>
               <div>
                 <p className="font-semibold">Posted by</p>
-                <p className="text-muted-foreground">{item.user?.name}</p>
+                <p className="text-muted-foreground">{item.userName}</p>
               </div>
             </div>
             <div className="flex items-center gap-3">

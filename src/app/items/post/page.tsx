@@ -134,6 +134,8 @@ export default function PostItemPage() {
         ...data,
         images: data.images?.length ? data.images : ["https://picsum.photos/seed/newitem/600/400"],
         userId: user.uid,
+        userName: user.displayName || user.email || 'Anonymous',
+        userAvatarUrl: user.photoURL || undefined,
       });
       toast({
         title: "Success!",

@@ -23,7 +23,7 @@ export async function getUserById(id: string): Promise<User | undefined> {
   }
 }
 
-export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'> & { date: Date, userId: string, images: string[] }): Promise<Item> {
+export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'> & { date: Date }): Promise<Item> {
    const { firestore } = initializeFirebase();
    const itemsCol = collection(firestore, "items");
    
@@ -41,6 +41,7 @@ export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'> & 
         return {
             id: docRef.id,
             ...itemData,
+            date: itemData.date,
         };
     } catch (error) {
         errorEmitter.emit(

@@ -1,0 +1,124 @@
+
+{
+  "entities": {
+    "Item": {
+      "title": "Item",
+      "type": "object",
+      "description": "Represents a lost or found item.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the item."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who posted the item."
+        },
+        "userName": {
+          "type": "string",
+          "description": "The name of the user who posted the item."
+        },
+        "userAvatarUrl": {
+          "type": "string",
+          "description": "The avatar URL of the user who posted the item."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the item."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the item (e.g., Electronics, Clothing)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the item."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date the item was lost or found.",
+          "format": "date-time"
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "URLs of images associated with the item.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate of the item's location."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate of the item's location."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the item (lost, found, resolved)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "userName",
+        "title",
+        "category",
+        "description",
+        "date",
+        "latitude",
+        "longitude",
+        "status"
+      ]
+    },
+    "User": {
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the user."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "URL of the user's avatar image."
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "google"
+    ]
+  },
+  "firestore": {
+    "'/users/{userId}'": {
+      "schema": {
+        "$ref": "#/entities/User"
+      },
+      "description": "Stores user profiles."
+    },
+    "'/items/{itemId}'": {
+      "schema": {
+        "$ref": "#/entities/Item"
+      },
+      "description": "Stores all lost and found items in a public collection."
+    }
+  }
+}
