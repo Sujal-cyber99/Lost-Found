@@ -16,7 +16,7 @@ export const mockItems: Item[] = [
     status: "lost",
     date: new Date("2024-05-10"),
     images: [PlaceHolderImages[0].imageUrl, PlaceHolderImages[6].imageUrl],
-    location: { lat: 17.7822, lng: 83.3773191 }, // Near Hospital
+    location: { lat: 17.781380199, lng: 83.3802991 }, // Near Hospital
     userId: "user-1",
   },
   {
@@ -27,7 +27,7 @@ export const mockItems: Item[] = [
     status: "found",
     date: new Date("2024-05-12"),
     images: [PlaceHolderImages[1].imageUrl],
-    location: { lat: 17.783, lng: 83.3799191 }, // Near Cricket Stadium
+    location: { lat: 17.782180199, lng: 83.3821991 }, // Near Cricket Stadium
     userId: "user-2",
   },
   {
@@ -38,7 +38,7 @@ export const mockItems: Item[] = [
     status: "lost",
     date: new Date("2024-05-15"),
     images: [PlaceHolderImages[2].imageUrl],
-    location: { lat: 17.7826, lng: 83.3781191 }, // On Yendada Road
+    location: { lat: 17.781780199, lng: 83.3803991 }, // On Yendada Road
     userId: "user-2",
   },
   {
@@ -49,7 +49,7 @@ export const mockItems: Item[] = [
     status: "found",
     date: new Date("2024-05-18"),
     images: [PlaceHolderImages[3].imageUrl],
-    location: { lat: 17.7836, lng: 83.3775191 }, // Near Medical College
+    location: { lat: 17.782780199, lng: 83.3797991 }, // Near Medical College
     userId: "user-1",
   },
   {
@@ -60,7 +60,7 @@ export const mockItems: Item[] = [
     status: "lost",
     date: new Date("2024-05-20"),
     images: [PlaceHolderImages[4].imageUrl],
-    location: { lat: 17.7843, lng: 83.3786191 }, // Near Library/Admin buildings
+    location: { lat: 17.783480199, lng: 83.3808991 }, // Near Library/Admin buildings
     userId: "user-1",
   },
   {
@@ -71,9 +71,10 @@ export const mockItems: Item[] = [
     status: "resolved",
     date: new Date("2024-05-01"),
     images: [PlaceHolderImages[5].imageUrl],
-    location: { lat: 17.7816, lng: 83.3794191 }, // South end of campus
+    location: { lat: 17.780780199, lng: 83.3816991 }, // South end of campus
     userId: "user-2",
   },
 ];
+
 
 
