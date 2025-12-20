@@ -29,7 +29,7 @@ export type Item = {
   longitude: number;
   userId: string;
   userName: string;
-  userEmail: string;
+  contact: string;
   userAvatarUrl?: string;
   user?: User;
 };

@@ -18,9 +18,9 @@
           "type": "string",
           "description": "The name of the user who posted the item."
         },
-        "userEmail": {
-            "type": "string",
-            "description": "The email of the user who posted the item."
+        "contact": {
+          "type": "string",
+          "description": "The contact info (phone or email) provided by the user for this item."
         },
         "userAvatarUrl": {
           "type": "string",
@@ -67,7 +67,7 @@
         "id",
         "userId",
         "userName",
-        "userEmail",
+        "contact",
         "title",
         "category",
         "description",

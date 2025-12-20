@@ -20,7 +20,7 @@ export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'>): 
     longitude: itemData.location.lng,
     userId: auth.currentUser.uid,
     userName: auth.currentUser.displayName || auth.currentUser.email,
-    userEmail: auth.currentUser.email,
+    contact: itemData.contact,
     userAvatarUrl: auth.currentUser.photoURL
    };
    // @ts-ignore

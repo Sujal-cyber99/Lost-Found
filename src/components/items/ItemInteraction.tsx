@@ -110,8 +110,8 @@ export function ItemInteraction({ item }: { item: Item }) {
               <div className="flex items-center gap-4">
                 <Mail className="h-5 w-5 text-muted-foreground" />
                 <div>
-                  <p className="font-semibold">Email</p>
-                  <p className="text-muted-foreground">{item.userEmail}</p>
+                  <p className="font-semibold">Contact</p>
+                  <p className="text-muted-foreground">{item.contact}</p>
                 </div>
               </div>
             </div>

@@ -51,6 +51,7 @@ const formSchema = z.object({
   category: z.enum(["electronics", "personal", "clothing", "other"]),
   status: z.enum(["lost", "found"]),
   date: z.date(),
+  contact: z.string().min(3, "Please provide a valid contact email or phone number."),
   location: z.object({
     lat: z.number(),
     lng: z.number(),
@@ -75,6 +76,7 @@ export default function PostItemPage() {
       category: "other",
       status: "lost",
       date: new Date(),
+      contact: user?.email || "",
       location: { lat: 17.785, lng: 83.355 },
       images: [],
     },
@@ -241,6 +243,20 @@ export default function PostItemPage() {
                     <FormLabel>Description</FormLabel>
                     <FormControl>
                       <Textarea placeholder="Provide as much detail as possible..." {...field} rows={5} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="contact"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Contact Phone/Email</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Your phone or email for people to contact you" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
