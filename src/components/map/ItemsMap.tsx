@@ -59,7 +59,7 @@ export function ItemsMap({ items }: { items: Item[] }) {
     <MapContainer 
       key={mapKey} 
       center={gitamCenter} 
-      zoom={15} 
+      zoom={16} 
       scrollWheelZoom={false} 
       style={{ height: '100%', width: '100%' }}
       maxBounds={gitamBounds}

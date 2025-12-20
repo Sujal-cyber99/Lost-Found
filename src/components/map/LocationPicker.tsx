@@ -47,7 +47,7 @@ export function LocationPicker({ value, onChange }: LocationPickerProps) {
     <MapContainer
       key={mapKey}
       center={value.lat ? value : gitamCenter}
-      zoom={15}
+      zoom={16}
       scrollWheelZoom={false}
       style={{ height: '100%', width: '100%', cursor: 'crosshair' }}
       maxBounds={gitamBounds}
