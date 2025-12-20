@@ -20,7 +20,7 @@ const alegreya = Alegreya({
 });
 
 export const metadata: Metadata = {
-  title: "FindersKeepers - Reconnecting you with your lost items",
+  title: "ReturnEasy - Reconnecting you with your lost items",
   description: "A community-based platform to post and find lost or found items.",
 };
 

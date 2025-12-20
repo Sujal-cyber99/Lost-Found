@@ -1,6 +1,6 @@
-# FindersKeepers
+# ReturnEasy
 
-This is a Next.js application called FindersKeepers, a platform for posting and finding lost items.
+This is a Next.js application called ReturnEasy, a platform for posting and finding lost items.
 
 ## Getting Started
 
