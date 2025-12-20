@@ -15,7 +15,7 @@ export const mockItems: Item[] = [
     status: "lost",
     date: new Date("2024-05-10"),
     images: [PlaceHolderImages[0].imageUrl, PlaceHolderImages[6].imageUrl],
-    location: { lat: 40.7128, lng: -74.0060 }, // New York City
+    location: { lat: 17.785, lng: 83.355 }, // GITAM University, Vizag
     userId: "user-1",
   },
   {
@@ -26,7 +26,7 @@ export const mockItems: Item[] = [
     status: "found",
     date: new Date("2024-05-12"),
     images: [PlaceHolderImages[1].imageUrl],
-    location: { lat: 34.0522, lng: -118.2437 }, // Los Angeles
+    location: { lat: 17.783, lng: 83.352 }, // Near GITAM
     userId: "user-2",
   },
   {
@@ -37,18 +37,18 @@ export const mockItems: Item[] = [
     status: "lost",
     date: new Date("2024-05-15"),
     images: [PlaceHolderImages[2].imageUrl],
-    location: { lat: 41.8781, lng: -87.6298 }, // Chicago
+    location: { lat: 17.786, lng: 83.358 }, // Near GITAM
     userId: "user-2",
   },
   {
     id: "4",
     title: "Found Blue Umbrella",
-    description: "A large blue umbrella was left on a bench in Millennium Park. It's in good condition.",
+    description: "A large blue umbrella was left on a bench in the park. It's in good condition.",
     category: "other",
     status: "found",
     date: new Date("2024-05-18"),
     images: [PlaceHolderImages[3].imageUrl],
-    location: { lat: 29.7604, lng: -95.3698 }, // Houston
+    location: { lat: 17.780, lng: 83.350 }, // Near GITAM
     userId: "user-1",
   },
   {
@@ -59,7 +59,7 @@ export const mockItems: Item[] = [
     status: "lost",
     date: new Date("2024-05-20"),
     images: [PlaceHolderImages[4].imageUrl],
-    location: { lat: 39.9526, lng: -75.1652 }, // Philadelphia
+    location: { lat: 17.788, lng: 83.359 }, // Near GITAM
     userId: "user-1",
   },
   {
@@ -70,7 +70,7 @@ export const mockItems: Item[] = [
     status: "resolved",
     date: new Date("2024-05-01"),
     images: [PlaceHolderImages[5].imageUrl],
-    location: { lat: 33.4484, lng: -112.0740 }, // Phoenix
+    location: { lat: 17.784, lng: 83.356 }, // Near GITAM
     userId: "user-2",
   },
 ];

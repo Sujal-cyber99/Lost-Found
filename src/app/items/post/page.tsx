@@ -65,7 +65,7 @@ export default function PostItemPage() {
       category: "other",
       status: "lost",
       date: new Date(),
-      location: { lat: 40.7128, lng: -74.006 },
+      location: { lat: 17.785, lng: 83.355 },
     },
   });
 
