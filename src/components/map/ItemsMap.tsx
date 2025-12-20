@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import type { Item } from "@/lib/types";
 import { useRouter } from "next/navigation";
@@ -42,6 +43,7 @@ function MapUpdater({ center }: { center: [number, number] }) {
 
 export function ItemsMap({ items }: { items: Item[] }) {
   const router = useRouter();
+  const mapKey = useId();
 
   if (!items || items.length === 0) {
     return (
@@ -63,7 +65,7 @@ export function ItemsMap({ items }: { items: Item[] }) {
   }
 
   return (
-    <MapContainer center={center} zoom={9} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
+    <MapContainer key={mapKey} center={center} zoom={12} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
