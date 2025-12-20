@@ -8,8 +8,12 @@ import { ItemsGrid } from "@/components/items/ItemsGrid";
 import { Button } from "../ui/button";
 import { Map, List } from "lucide-react";
 import { Card, CardContent } from "../ui/card";
+import { Skeleton } from "../ui/skeleton";
 
-const ItemsMap = dynamic(() => import('@/components/map/ItemsMap').then(m => m.ItemsMap), { ssr: false });
+const ItemsMap = dynamic(() => import("@/components/map/ItemsMap").then(mod => mod.ItemsMap), {
+  ssr: false,
+  loading: () => <Skeleton className="h-[600px] w-full" />,
+});
 
 type View = "map" | "list";
 

@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from 'next/dynamic';
 import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import dynamic from "next/dynamic";
 import { useAuth } from "@/hooks/use-auth";
 import { createItem } from "@/lib/api";
 import { ITEM_CATEGORIES, ITEM_STATUSES } from "@/lib/constants";
@@ -34,8 +34,13 @@ import { cn } from "@/lib/utils";
 import { CalendarIcon, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
 
-const LocationPicker = dynamic(() => import('@/components/map/LocationPicker').then(m => m.LocationPicker), { ssr: false });
+const LocationPicker = dynamic(() => import("@/components/map/LocationPicker").then(mod => mod.LocationPicker), {
+  ssr: false,
+  loading: () => <Skeleton className="h-80 w-full" />,
+});
+
 
 const formSchema = z.object({
   title: z.string().min(3, "Title must be at least 3 characters long."),
@@ -148,7 +153,7 @@ export default function PostItemPage() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Category</FormLabel>
-                      <Select onValuechange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Select a category" />

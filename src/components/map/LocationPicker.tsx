@@ -33,7 +33,6 @@ function LocationFinder({ onChange }: { onChange: (location: Location) => void; 
 }
 
 export function LocationPicker({ value, onChange }: LocationPickerProps) {
-
   return (
     <MapContainer
       center={value}
