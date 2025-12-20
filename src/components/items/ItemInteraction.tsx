@@ -60,7 +60,7 @@ export function ItemInteraction({ item }: { item: Item }) {
 
   if (!user || item.status === 'resolved') return null;
 
-  const buttonText = item.status === 'lost' ? 'Contact Owner' : 'Contact the person who found';
+  const buttonText = item.status === 'lost' ? 'Contact Owner' : 'Contact the found person';
 
   return (
     <div className="pt-6">
