@@ -13,7 +13,7 @@ export function ItemsGrid({ items }: { items: Item[] }) {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-      {items.map((item, index) => (
+      {items.map((item) => (
         <ItemCard key={item.id} item={item} />
       ))}
     </div>

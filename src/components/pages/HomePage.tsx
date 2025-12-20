@@ -4,18 +4,15 @@ import { useState, useMemo } from "react";
 import dynamic from "next/dynamic";
 import type { Item, ItemCategory, ItemStatus } from "@/lib/types";
 import { FilterPanel } from "@/components/items/FilterPanel";
-import { ItemsGrid } from "@/components/items/ItemsGrid";
-import { Button } from "../ui/button";
-import { Map, List } from "lucide-react";
 import { Card, CardContent } from "../ui/card";
 import { Skeleton } from "../ui/skeleton";
+import { ItemRowCard } from "../items/ItemRowCard";
 
 const ItemsMap = dynamic(() => import("@/components/map/ItemsMap").then(mod => mod.ItemsMap), {
   ssr: false,
-  loading: () => <Skeleton className="h-[600px] w-full" />,
+  loading: () => <Skeleton className="h-full w-full" />,
 });
 
-type View = "map" | "list";
 
 export function HomePage({ initialItems }: { initialItems: Item[] }) {
   const [filters, setFilters] = useState({
@@ -23,8 +20,6 @@ export function HomePage({ initialItems }: { initialItems: Item[] }) {
     category: "all" as ItemCategory | "all",
     status: "all" as ItemStatus | "all",
   });
-
-  const [view, setView] = useState<View>("list");
 
   const filteredItems = useMemo(() => {
     return initialItems.filter((item) => {
@@ -43,36 +38,32 @@ export function HomePage({ initialItems }: { initialItems: Item[] }) {
   }, [filters, initialItems]);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-      <aside className="lg:col-span-1">
-        <FilterPanel filters={filters} onFilterChange={setFilters} />
-      </aside>
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-8rem)]">
+      <div className="lg:col-span-2 h-full">
+        <Card className="h-full">
+            <CardContent className="p-0 h-full">
+                <ItemsMap items={filteredItems} />
+            </CardContent>
+        </Card>
+      </div>
 
-      <div className="lg:col-span-3 space-y-6">
-        <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-headline">Latest Listings</h1>
-            <div className="hidden sm:flex items-center gap-2">
-                <Button variant={view === 'list' ? 'default' : 'outline'} onClick={() => setView('list')}>
-                    <List className="mr-2 h-4 w-4"/>
-                    List View
-                </Button>
-                <Button variant={view === 'map' ? 'default' : 'outline'} onClick={() => setView('map')}>
-                    <Map className="mr-2 h-4 w-4" />
-                    Map View
-                </Button>
+      <div className="lg:col-span-1 flex flex-col gap-6 h-full">
+        <FilterPanel filters={filters} onFilterChange={setFilters} />
+        <div className="flex-grow overflow-hidden">
+            <h2 className="text-2xl font-headline mb-4">Listings</h2>
+             <div className="h-full overflow-y-auto pr-2 space-y-4">
+                {filteredItems.length > 0 ? (
+                    filteredItems.map((item) => (
+                        <ItemRowCard key={item.id} item={item} />
+                    ))
+                ) : (
+                    <div className="text-center text-muted-foreground py-16">
+                        <p className="text-lg">No items found.</p>
+                        <p>Try adjusting your filters.</p>
+                    </div>
+                )}
             </div>
         </div>
-
-        {view === "list" && <ItemsGrid items={filteredItems} />}
-        {view === "map" && (
-            <Card>
-                <CardContent className="p-2">
-                    <div className="h-[600px] rounded-lg overflow-hidden">
-                        <ItemsMap items={filteredItems} />
-                    </div>
-                </CardContent>
-            </Card>
-        )}
       </div>
     </div>
   );
