@@ -121,11 +121,13 @@ export default function ProfilePage() {
       ) : (
         <div className="space-y-6">
           <h2 className="text-2xl font-headline">My Posted Items</h2>
-          {items.map(item => (
+          {items.map(item => {
+            const imageUrl = (item.imageUrls && item.imageUrls.length > 0) ? item.imageUrls[0] : "https://picsum.photos/seed/placeholder/200/200";
+            return (
             <Card key={item.id} className="flex flex-col md:flex-row items-center">
               <Link href={`/items/${item.id}`} className="block w-full md:w-48 h-48 md:h-full flex-shrink-0">
                   <Image 
-                    src={item.imageUrls[0]} 
+                    src={imageUrl} 
                     alt={item.title} 
                     width={192} height={192} 
                     className="object-cover w-full h-full rounded-t-lg md:rounded-l-lg md:rounded-t-none" 
@@ -163,7 +165,7 @@ export default function ProfilePage() {
                 </div>
               </div>
             </Card>
-          ))}
+          )})}
         </div>
       )}
     </div>
