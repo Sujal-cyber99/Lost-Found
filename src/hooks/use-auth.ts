@@ -1,15 +1,15 @@
 "use client";
 
 import { createContext, useContext } from 'react';
-import type { User } from '@/lib/types';
+import type { User as FirebaseUser } from "firebase/auth";
 
 export type AuthContextType = {
-  user: User | null;
-  login: (email: string, pass: string) => Promise<User | null>;
-  googleLogin: () => Promise<User | null>;
-  signup: (name: string, email: string, pass: string) => Promise<User | null>;
-  logout: () => Promise<void>;
+  user: FirebaseUser | null;
   loading: boolean;
+  signup: (name: string, email: string, pass: string) => Promise<FirebaseUser | null>;
+  login: (email: string, pass: string) => Promise<FirebaseUser | null>;
+  googleLogin: () => Promise<FirebaseUser | null>;
+  logout: () => Promise<void>;
 };
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);

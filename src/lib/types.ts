@@ -1,10 +1,11 @@
 import type { PlaceHolderImages } from "./placeholder-images";
+import type { User as FirebaseUser } from 'firebase/auth';
 
 export type User = {
   id: string;
   name: string;
   email: string;
-  avatarUrl: string;
+  avatarUrl?: string;
 };
 
 export type ItemCategory = "electronics" | "personal" | "clothing" | "other";
@@ -25,3 +26,5 @@ export type Item = {
   userId: string;
   user?: User;
 };
+
+export type { FirebaseUser };

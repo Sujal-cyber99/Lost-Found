@@ -18,9 +18,10 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
+
 export default function SignupPage() {
   const router = useRouter();
-  const { signup, googleLogin } = useAuth();
+  const { signup, googleLogin, loading: authLoading } = useAuth();
   const { toast } = useToast();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -31,35 +32,39 @@ export default function SignupPage() {
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    const user = await signup(name, email, password);
-    if (user) {
+    try {
+      await signup(name, email, password);
       toast({ title: "Success", description: "Account created successfully." });
       router.push("/");
-    } else {
+    } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Signup Failed",
-        description: "Could not create an account. Please try again.",
+        description: error.message || "Could not create an account. Please try again.",
       });
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
   
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
-    const user = await googleLogin();
-    if (user) {
+    try {
+      await googleLogin();
       toast({ title: "Success", description: "Logged in successfully." });
       router.push("/");
-    } else {
+    } catch (error: any) {
        toast({
         variant: "destructive",
         title: "Login Failed",
-        description: "Could not log in with Google.",
+        description: error.message || "Could not log in with Google.",
       });
+    } finally {
+      setGoogleLoading(false);
     }
-    setGoogleLoading(false);
   };
+
+  const isFormLoading = loading || googleLoading || authLoading;
 
   return (
     <Card className="w-full max-w-sm">
@@ -77,6 +82,7 @@ export default function SignupPage() {
               required 
               value={name}
               onChange={(e) => setName(e.target.value)}
+              disabled={isFormLoading}
             />
           </div>
           <div className="grid gap-2">
@@ -88,6 +94,7 @@ export default function SignupPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              disabled={isFormLoading}
             />
           </div>
           <div className="grid gap-2">
@@ -98,9 +105,10 @@ export default function SignupPage() {
               required 
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              disabled={isFormLoading}
             />
           </div>
-          <Button type="submit" className="w-full" disabled={loading}>
+          <Button type="submit" className="w-full" disabled={isFormLoading}>
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Create Account
           </Button>
@@ -115,7 +123,7 @@ export default function SignupPage() {
             </span>
           </div>
         </div>
-        <Button variant="outline" className="w-full" onClick={handleGoogleLogin} disabled={googleLoading}>
+        <Button variant="outline" className="w-full" onClick={handleGoogleLogin} disabled={isFormLoading}>
           {googleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 
             <svg role="img" viewBox="0 0 24 24" className="mr-2 h-4 w-4">
               <path

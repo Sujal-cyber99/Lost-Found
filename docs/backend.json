@@ -1,7 +1,7 @@
+
 {
   "entities": {
     "Item": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Item",
       "type": "object",
       "description": "Represents a lost or found item.",
@@ -64,7 +64,6 @@
       ]
     },
     "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "User",
       "type": "object",
       "description": "Represents a user of the application.",
@@ -85,56 +84,28 @@
       },
       "required": [
         "id",
-        "email",
-        "name"
+        "email"
       ]
     }
   },
   "auth": {
     "providers": [
       "password",
-      "anonymous"
+      "google"
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profiles. Path-based ownership ensures straightforward security rules.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
-        }
+    "'/users/{userId}'": {
+      "schema": {
+        "$ref": "#/entities/User"
       },
-      {
-        "path": "/users/{userId}/items/{itemId}",
-        "definition": {
-          "entityName": "Item",
-          "schema": {
-            "$ref": "#/backend/entities/Item"
-          },
-          "description": "Stores items posted by users. Includes denormalized 'userId' for authorization independence and secure list operations.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user who posted the item."
-            },
-            {
-              "name": "itemId",
-              "description": "The unique identifier for the item."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to ensure secure and scalable data management for the FindersKeepers application. It follows the principles of Authorization Independence, Clarity of Intent, and Structural Segregation. Each document collection is designed with a homogeneous security posture. Specifically, authorization independence is achieved by ensuring that all necessary authorization data is present within the document itself, avoiding the need for `get()` calls in security rules. This is primarily accomplished through path-based ownership and denormalization where necessary. The structure supports QAPs by segregating data based on access requirements and utilizing the membership model where collaborative access is needed. \n\nThe `/users/{userId}` collection stores user profiles. The `/users/{userId}/items/{itemId}` collection stores items posted by users, with `userId` being denormalized into each item document to allow for secure list operations. Each item includes location data, status, and image URLs, facilitating map visualization and detailed item pages. The use of hierarchical paths for user-owned data ensures simple and efficient ownership-based security rules."
+      "description": "Stores user profiles."
+    },
+    "'/items/{itemId}'": {
+      "schema": {
+        "$ref": "#/entities/Item"
+      },
+      "description": "Stores all lost and found items."
+    }
   }
 }
