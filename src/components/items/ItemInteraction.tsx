@@ -1,13 +1,15 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { doc, getDoc } from "firebase/firestore";
+import { initializeFirebase } from "@/firebase";
 import { useAuth } from "@/hooks/use-auth";
-import type { Item } from "@/lib/types";
+import type { Item, User } from "@/lib/types";
 import { Button } from "../ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { updateItemStatus, awardPointsToUser } from "@/lib/api";
-import { Loader2 } from "lucide-react";
+import { Loader2, Mail, User as UserIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   AlertDialog,
@@ -19,23 +21,37 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
+} from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export function ItemInteraction({ item }: { item: Item }) {
   const { user } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [poster, setPoster] = useState<User | null>(null);
   const isOwner = user?.uid === item.userId;
 
-  const handleContact = () => {
-    const contactName = item.userName || 'the poster';
-    const toastTitle = item.status === 'found' ? `Contacting the person who found it` : `Contacting ${contactName}`;
-    toast({
-      title: toastTitle,
-      description: `This is a mock action. In a real app, this would trigger a notification or an email.`,
-    });
-  };
+  useEffect(() => {
+    const fetchPoster = async () => {
+      if (item.userId) {
+        const { firestore } = initializeFirebase();
+        const userDocRef = doc(firestore, "users", item.userId);
+        const userDoc = await getDoc(userDocRef);
+        if (userDoc.exists()) {
+          setPoster(userDoc.data() as User);
+        }
+      }
+    };
+    fetchPoster();
+  }, [item.userId]);
 
   const handleMarkAsResolved = async () => {
     if (!user) return;
@@ -60,7 +76,7 @@ export function ItemInteraction({ item }: { item: Item }) {
   };
 
   if (!user || item.status === 'resolved') return null;
-  
+
   const buttonText = item.status === 'found' ? 'Contact the person who found' : 'Contact Owner';
 
   return (
@@ -87,9 +103,43 @@ export function ItemInteraction({ item }: { item: Item }) {
           </AlertDialogContent>
         </AlertDialog>
       ) : (
-        <Button className="w-full" variant="secondary" onClick={handleContact}>
-          {buttonText}
-        </Button>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button className="w-full" variant="secondary">
+              {buttonText}
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Contact Information</DialogTitle>
+              <DialogDescription>
+                You can reach out to the person who posted this item using the details below.
+              </DialogDescription>
+            </DialogHeader>
+            {poster ? (
+              <div className="space-y-4 py-4">
+                <div className="flex items-center gap-4">
+                  <UserIcon className="h-5 w-5 text-muted-foreground" />
+                  <div>
+                    <p className="font-semibold">Name</p>
+                    <p className="text-muted-foreground">{poster.name}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <Mail className="h-5 w-5 text-muted-foreground" />
+                  <div>
+                    <p className="font-semibold">Email</p>
+                    <p className="text-muted-foreground">{poster.email}</p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+                <div className="flex justify-center items-center h-24">
+                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                </div>
+            )}
+          </DialogContent>
+        </Dialog>
       )}
     </div>
   );

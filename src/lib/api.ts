@@ -6,7 +6,7 @@ import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 
 
-export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'> & { date: Date }): Promise<Item> {
+export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'>): Promise<Item> {
    const { firestore, auth } = initializeFirebase();
    
    if (!auth.currentUser) {
@@ -20,6 +20,7 @@ export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'> & 
     longitude: itemData.location.lng,
     userId: auth.currentUser.uid,
     userName: auth.currentUser.displayName || auth.currentUser.email,
+    userEmail: auth.currentUser.email,
     userAvatarUrl: auth.currentUser.photoURL
    };
    // @ts-ignore
@@ -32,7 +33,6 @@ export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'> & 
         return {
             id: docRef.id,
             ...itemData,
-            date: itemData.date,
         };
     } catch (error) {
         errorEmitter.emit(
