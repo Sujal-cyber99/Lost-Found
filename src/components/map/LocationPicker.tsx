@@ -37,8 +37,8 @@ export function LocationPicker({ value, onChange }: LocationPickerProps) {
   const mapKey = useId();
 
   const gitamBounds: L.LatLngBoundsExpression = [
-    [17.780, 83.350],
-    [17.789, 83.360],
+    [17.780, 83.3679],
+    [17.789, 83.3779],
   ];
 
   return (
