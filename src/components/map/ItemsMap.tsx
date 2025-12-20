@@ -35,11 +35,14 @@ const iconResolved = new L.Icon({
     shadowSize: [41, 41]
 });
 
-function MapUpdater({ center }: { center: [number, number] }) {
+function MapUpdater({ items }: { items: Item[] }) {
   const map = useMap();
   useEffect(() => {
-    map.setView(center, map.getZoom());
-  }, [center, map]);
+    if (items.length > 0) {
+      const center: [number, number] = [items[0].location.lat, items[0].location.lng];
+      map.flyTo(center, map.getZoom());
+    }
+  }, [items, map]);
   return null;
 }
 
@@ -53,6 +56,9 @@ export function ItemsMap({ items }: { items: Item[] }) {
     [17.775, 83.345], // Approx South-West corner
     [17.795, 83.365], // Approx North-East corner
   ];
+  
+  // A fixed center point for GITAM
+  const gitamCenter: [number, number] = [17.785, 83.355];
 
   useEffect(() => {
     setIsClient(true);
@@ -62,8 +68,6 @@ export function ItemsMap({ items }: { items: Item[] }) {
     return null;
   }
   
-  const center: [number, number] = items.length > 0 ? [items[0].location.lat, items[0].location.lng] : [17.785, 83.355];
-
   const getIcon = (status: Item['status']) => {
     switch (status) {
       case 'lost': return iconLost;
@@ -76,7 +80,7 @@ export function ItemsMap({ items }: { items: Item[] }) {
   return (
     <MapContainer 
       key={mapKey} 
-      center={center} 
+      center={gitamCenter} 
       zoom={16} 
       scrollWheelZoom={false} 
       style={{ height: '100%', width: '100%' }}
@@ -87,7 +91,7 @@ export function ItemsMap({ items }: { items: Item[] }) {
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <MapUpdater center={center} />
+      <MapUpdater items={items} />
       {items.map((item) => (
         <Marker
           key={item.id}
