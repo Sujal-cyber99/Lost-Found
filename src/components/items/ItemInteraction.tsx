@@ -25,7 +25,7 @@ export function ItemInteraction({ item }: { item: Item }) {
   const { toast } = useToast();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const isOwner = user?.id === item.userId;
+  const isOwner = user?.uid === item.userId;
 
   const handleContact = () => {
     toast({
@@ -37,12 +37,13 @@ export function ItemInteraction({ item }: { item: Item }) {
   const handleMarkAsResolved = async () => {
     setLoading(true);
     try {
-      await updateItemStatus(item.id, 'resolved');
+      updateItemStatus(item.id, 'resolved');
       toast({
         title: "Item Resolved!",
         description: "You've marked this item as resolved."
       });
-      router.refresh();
+      // Give a moment for the optimistic update to be visible before refresh
+      setTimeout(() => router.refresh(), 500);
     } catch {
       toast({
         variant: "destructive",

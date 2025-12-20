@@ -12,11 +12,13 @@ import {
   GoogleAuthProvider,
   updateProfile,
 } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, setDoc }from "firebase/firestore";
 import { useFirebase } from "@/firebase/provider";
 import { AuthContext, AuthContextType } from "@/hooks/use-auth";
 import type { FirebaseUser } from "@/lib/types";
 import { initializeFirebase as getFirebase } from "@/firebase";
+import { errorEmitter } from "@/firebase/error-emitter";
+import { FirestorePermissionError } from "@/firebase/errors";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const { auth, firestore } = getFirebase();
@@ -40,7 +42,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       email: user.email,
       name: name || user.displayName || user.email,
     };
-    await setDoc(userRef, userData, { merge: true });
+    
+    setDoc(userRef, userData, { merge: true }).catch((error) => {
+      errorEmitter.emit(
+        'permission-error',
+        new FirestorePermissionError({
+          path: userRef.path,
+          operation: 'write',
+          requestResourceData: userData,
+        })
+      );
+    });
   }, [firestore]);
 
 
