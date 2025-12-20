@@ -1,7 +1,8 @@
-
 import { collection, addDoc, getDocs, doc, getDoc, query, where, updateDoc, Timestamp } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
 import type { Item, ItemStatus, ItemCategory, User } from "./types";
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 // This function can remain as it doesn't depend on an initialized client-side firestore instance.
 // However, for consistency, we'll get firestore inside the functions that need it.
@@ -26,12 +27,24 @@ export async function createItem(itemData: Omit<Item, 'id' | 'user' | 'date'> & 
    // @ts-ignore
    delete saveData.location;
 
-
-   const docRef = await addDoc(itemsCol, saveData);
-   return {
-     id: docRef.id,
-     ...itemData,
-   };
+    try {
+        const docRef = await addDoc(itemsCol, saveData);
+        return {
+            id: docRef.id,
+            ...itemData,
+        };
+    } catch (error) {
+        errorEmitter.emit(
+            'permission-error',
+            new FirestorePermissionError({
+                path: itemsCol.path,
+                operation: 'create',
+                requestResourceData: saveData,
+            })
+        );
+        // Re-throw the error or handle it as needed
+        throw error;
+    }
 }
 
 export async function updateItemStatus(itemId: string, status: ItemStatus): Promise<void> {
