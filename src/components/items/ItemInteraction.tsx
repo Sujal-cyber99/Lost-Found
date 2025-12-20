@@ -1,11 +1,9 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
-import { doc, getDoc } from "firebase/firestore";
-import { initializeFirebase } from "@/firebase";
+import { useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
-import type { Item, User } from "@/lib/types";
+import type { Item } from "@/lib/types";
 import { Button } from "../ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { updateItemStatus, awardPointsToUser } from "@/lib/api";
@@ -36,22 +34,7 @@ export function ItemInteraction({ item }: { item: Item }) {
   const { toast } = useToast();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [poster, setPoster] = useState<User | null>(null);
   const isOwner = user?.uid === item.userId;
-
-  useEffect(() => {
-    const fetchPoster = async () => {
-      if (item.userId) {
-        const { firestore } = initializeFirebase();
-        const userDocRef = doc(firestore, "users", item.userId);
-        const userDoc = await getDoc(userDocRef);
-        if (userDoc.exists()) {
-          setPoster(userDoc.data() as User);
-        }
-      }
-    };
-    fetchPoster();
-  }, [item.userId]);
 
   const handleMarkAsResolved = async () => {
     if (!user) return;
@@ -116,28 +99,22 @@ export function ItemInteraction({ item }: { item: Item }) {
                 You can reach out to the person who posted this item using the details below.
               </DialogDescription>
             </DialogHeader>
-            {poster ? (
-              <div className="space-y-4 py-4">
-                <div className="flex items-center gap-4">
-                  <UserIcon className="h-5 w-5 text-muted-foreground" />
-                  <div>
-                    <p className="font-semibold">Name</p>
-                    <p className="text-muted-foreground">{poster.name}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <Mail className="h-5 w-5 text-muted-foreground" />
-                  <div>
-                    <p className="font-semibold">Email</p>
-                    <p className="text-muted-foreground">{poster.email}</p>
-                  </div>
+            <div className="space-y-4 py-4">
+              <div className="flex items-center gap-4">
+                <UserIcon className="h-5 w-5 text-muted-foreground" />
+                <div>
+                  <p className="font-semibold">Name</p>
+                  <p className="text-muted-foreground">{item.userName}</p>
                 </div>
               </div>
-            ) : (
-                <div className="flex justify-center items-center h-24">
-                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+              <div className="flex items-center gap-4">
+                <Mail className="h-5 w-5 text-muted-foreground" />
+                <div>
+                  <p className="font-semibold">Email</p>
+                  <p className="text-muted-foreground">{item.userEmail}</p>
                 </div>
-            )}
+              </div>
+            </div>
           </DialogContent>
         </Dialog>
       )}
