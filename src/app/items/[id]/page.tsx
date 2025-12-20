@@ -44,16 +44,28 @@ export default function ItemPage({ params }: ItemPageProps) {
       const itemDoc = await getDoc(itemDocRef);
 
       if (itemDoc.exists()) {
-        const itemData = itemDoc.data() as Omit<Item, 'date'> & { date: Timestamp };
-        const date = itemData.date.toDate();
+        const itemData = itemDoc.data();
+        const date = itemData.date instanceof Timestamp ? itemData.date.toDate() : new Date(itemData.date);
+        
         setItem({ 
-          ...itemData, 
-          id: itemDoc.id, 
-          date, 
-          location: { lat: itemData.latitude, lng: itemData.longitude }
+          id: itemDoc.id,
+          title: itemData.title,
+          description: itemData.description,
+          category: itemData.category,
+          status: itemData.status,
+          date: date,
+          imageUrls: itemData.imageUrls || [],
+          location: { lat: itemData.latitude, lng: itemData.longitude },
+          latitude: itemData.latitude,
+          longitude: itemData.longitude,
+          userId: itemData.userId,
+          userName: itemData.userName,
+          contact: itemData.contact,
+          userAvatarUrl: itemData.userAvatarUrl,
         });
+
       } else {
-        notFound();
+        setItem(null);
       }
       setLoading(false);
     };
