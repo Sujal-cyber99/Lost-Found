@@ -37,28 +37,36 @@ export function LocationPicker({ value, onChange }: LocationPickerProps) {
   const mapKey = useId();
   const [isClient, setIsClient] = useState(false);
 
+  // Define the bounds for GITAM University
+  const gitamBounds: L.LatLngBoundsExpression = [
+    [17.775, 83.345], // Approx South-West corner
+    [17.795, 83.365], // Approx North-East corner
+  ];
+
   useEffect(() => {
     setIsClient(true);
   }, []);
 
+  if (!isClient) {
+    return null;
+  }
+
   return (
-    <>
-      {isClient && (
-        <MapContainer
-          key={mapKey}
-          center={value}
-          zoom={15}
-          scrollWheelZoom={false}
-          style={{ height: '100%', width: '100%', cursor: 'crosshair' }}
-        >
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-          <Marker position={value} icon={pickerIcon} />
-          <LocationFinder onChange={onChange} />
-        </MapContainer>
-      )}
-    </>
+    <MapContainer
+      key={mapKey}
+      center={value}
+      zoom={16}
+      scrollWheelZoom={false}
+      style={{ height: '100%', width: '100%', cursor: 'crosshair' }}
+      maxBounds={gitamBounds} // This locks the map view to the defined bounds
+      minZoom={15} // Prevents zooming out too far
+    >
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      <Marker position={value} icon={pickerIcon} />
+      <LocationFinder onChange={onChange} />
+    </MapContainer>
   );
 }
