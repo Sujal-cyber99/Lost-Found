@@ -87,7 +87,7 @@ export default function ItemPage({ params }: ItemPageProps) {
         <CardContent className="space-y-8">
           <Carousel className="w-full">
             <CarouselContent>
-              {(item.images || []).map((img, index) => (
+              {(item.imageUrls || []).map((img, index) => (
                 <CarouselItem key={index}>
                   <div className="relative h-96 w-full rounded-lg overflow-hidden">
                     <Image src={img} alt={`${item.title} image ${index + 1}`} fill className="object-cover" data-ai-hint="item image"/>
@@ -95,7 +95,7 @@ export default function ItemPage({ params }: ItemPageProps) {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            {(item.images || []).length > 1 && (
+            {(item.imageUrls || []).length > 1 && (
                 <>
                     <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2"/>
                     <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2"/>

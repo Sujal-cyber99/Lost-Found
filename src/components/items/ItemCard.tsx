@@ -20,7 +20,7 @@ export function ItemCard({ item }: { item: Item }) {
         <Link href={`/items/${item.id}`} className="block">
           <div className="relative h-48 w-full">
             <Image
-              src={item.images[0]}
+              src={item.imageUrls[0]}
               alt={item.title}
               fill
               className="object-cover"

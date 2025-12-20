@@ -14,7 +14,7 @@ export function ItemRowCard({ item }: { item: Item }) {
         <Link href={`/items/${item.id}`} className="flex items-center gap-4">
             <div className="relative h-24 w-24 flex-shrink-0">
                 <Image
-                src={item.images[0]}
+                src={item.imageUrls[0]}
                 alt={item.title}
                 fill
                 className="object-cover"

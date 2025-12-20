@@ -20,7 +20,7 @@ export type Item = {
   category: ItemCategory;
   status: ItemStatus;
   date: Date;
-  images: string[];
+  imageUrls: string[];
   location: {
     lat: number;
     lng: number;

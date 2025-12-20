@@ -56,7 +56,7 @@ const formSchema = z.object({
     lat: z.number(),
     lng: z.number(),
   }),
-  images: z.array(z.string()).max(3, "You can upload a maximum of 3 images.").optional(),
+  imageUrls: z.array(z.string()).max(3, "You can upload a maximum of 3 images.").optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -78,7 +78,7 @@ export default function PostItemPage() {
       date: new Date(),
       contact: user?.email || "",
       location: { lat: 17.785, lng: 83.355 },
-      images: [],
+      imageUrls: [],
     },
   });
 
@@ -107,7 +107,7 @@ export default function PostItemPage() {
           if (newPreviews.length === files.length) {
             const updatedPreviews = [...imagePreviews, ...newPreviews];
             setImagePreviews(updatedPreviews);
-            form.setValue("images", updatedPreviews);
+            form.setValue("imageUrls", updatedPreviews);
           }
         };
         reader.readAsDataURL(file);
@@ -118,7 +118,7 @@ export default function PostItemPage() {
   const removeImage = (index: number) => {
     const updatedPreviews = imagePreviews.filter((_, i) => i !== index);
     setImagePreviews(updatedPreviews);
-    form.setValue("images", updatedPreviews);
+    form.setValue("imageUrls", updatedPreviews);
   };
 
   const onSubmit = async (data: FormData) => {
@@ -134,7 +134,7 @@ export default function PostItemPage() {
     try {
       await createItem({
         ...data,
-        images: data.images?.length ? data.images : ["https://picsum.photos/seed/newitem/600/400"],
+        imageUrls: data.imageUrls?.length ? data.imageUrls : ["https://picsum.photos/seed/newitem/600/400"],
         userId: user.uid,
         userName: user.displayName || user.email || 'Anonymous',
         userAvatarUrl: user.photoURL || undefined,
@@ -265,7 +265,7 @@ export default function PostItemPage() {
 
                <FormField
                 control={form.control}
-                name="images"
+                name="imageUrls"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Images (up to 3)</FormLabel>
