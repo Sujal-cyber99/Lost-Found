@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { useEffect, useState, useContext as useParams } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { format } from "date-fns";
@@ -33,7 +33,7 @@ type ItemPageProps = {
 };
 
 export default function ItemPage({ params }: ItemPageProps) {
-  const { id } = use(params);
+  const { id } = useParams(params);
   const [item, setItem] = useState<Item | null>(null);
   const [loading, setLoading] = useState(true);
 
