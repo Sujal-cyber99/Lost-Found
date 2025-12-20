@@ -5,6 +5,7 @@ import { useEffect, useState, use } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { format } from "date-fns";
+import dynamic from "next/dynamic";
 import { doc, getDoc, Timestamp } from "firebase/firestore";
 import { initializeFirebase } from "@/firebase";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,8 +20,13 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { MapPin, Calendar, User, Tag, Loader2 } from "lucide-react";
 import { ItemInteraction } from "@/components/items/ItemInteraction";
-import { ItemsMap } from "@/components/map/ItemsMap";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { Item } from "@/lib/types";
+
+const ItemsMap = dynamic(() => import("@/components/map/ItemsMap").then(mod => mod.ItemsMap), {
+  ssr: false,
+  loading: () => <Skeleton className="h-80 w-full" />,
+});
 
 type ItemPageProps = {
   params: { id: string };
