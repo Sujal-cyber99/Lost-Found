@@ -105,7 +105,7 @@
       "schema": {
         "$ref": "#/entities/Item"
       },
-      "description": "Stores all lost and found items."
+      "description": "Stores all lost and found items in a public collection."
     }
   }
 }

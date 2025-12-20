@@ -1,34 +1,4 @@
-/**
- * This ruleset enforces a strict user-ownership security model for the FindersKeepers application.
- *
- * Core Philosophy:
- * A user has complete control over their own data and no visibility into anyone else's. All
- * operations require a user to be authenticated.
- *
- * Data Structure:
- * The data is organized hierarchically. All user-specific content, such as their profile
- * (`/users/{userId}`) and the items they post (`/users/{userId}/items/{itemId}`), is nested
- * under a path containing their unique user ID.
- *
- * Key Security Decisions:
- * - User Enumeration Disabled: Listing the top-level `/users` collection is explicitly forbidden
- *   to protect user privacy.
- * - Path-Based Security: All security decisions are derived from the user's ID in the document path,
- *   making rules simple, fast, and secure.
- * - Authorization-Critical Fields: The rules enforce that internal ID fields (like `User.id` and `Item.userId`)
- *   match the document path upon creation and remain immutable during updates. This ensures data integrity
- *   and prevents documents from being "moved" between users.
- *
- * Denormalization for Authorization:
- * The model relies on path-based security. Each `Item` document, stored at `/users/{userId}/items/{itemId}`,
- * also contains a `userId` field. The rules ensure this internal field always matches the `userId` in
- * the path, which avoids costly `get()` calls and simplifies security logic.
- *
- * Structural Segregation:
- * The structure strictly segregates each user's data into their own document tree. An item posted by a
- * user is stored in a subcollection of that user's document, guaranteeing that access control for the
- * item can be derived directly from its parent path.
- */
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -40,46 +10,35 @@ service cloud.firestore {
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
-    function isExistingDoc() {
-      return resource != null;
-    }
-    function isExistingOwner(userId) {
-      return isOwner(userId) && isExistingDoc();
+    
+    /**
+     * @description Controls access to user profile documents.
+     * @path /users/{userId}
+     * @allow A user can create their own profile.
+     * @allow A user can get, update, or delete their own profile.
+     * @deny Users cannot see a list of all users.
+     * @deny Users cannot access other users' profiles.
+     */
+    match /users/{userId} {
+      allow get, update, delete: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow list: if false;
     }
 
     /**
-     * @description Controls access to a user's own profile document.
-     * @path /users/{userId}
-     * @allow A signed-in user (create)s their own profile document where the document ID matches their auth UID.
-     * @allow A signed-in user (get)s, (update)s, or (delete)s their own profile document.
-     * @deny An anonymous user tries to read a user profile.
-     * @deny A signed-in user tries to (list) the entire /users collection.
-     * @deny A signed-in user tries to (get) or (update) another user's profile.
-     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     * @description Controls access to the public collection of lost and found items.
+     * @path /items/{itemId}
+     * @allow Anyone can read the list of items and individual item details for the app to function.
+     * @allow Signed-in users can create new items.
+     * @allow The user who created an item can update or delete it.
      */
-    match /users/{userId} {
-      allow get: if isOwner(userId);
-      allow list: if false;
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(userId);
-
-      /**
-       * @description Controls access to items posted by a specific user.
-       * @path /users/{userId}/items/{itemId}
-       * @allow The owner of the user profile (create)s a new item in their own subcollection.
-       * @allow The owner of the user profile (get)s, (list)s, (update)s, or (delete)s their own items.
-       * @deny A signed-in user tries to (create) an item under another user's profile.
-       * @deny A signed-in user tries to (list) or (read) items belonging to another user.
-       * @principle Enforces document ownership for all operations within a user's private subcollection.
-       */
-      match /items/{itemId} {
-        allow get: if isOwner(userId);
-        allow list: if isOwner(userId);
-        allow create: if isOwner(userId) && request.resource.data.userId == userId;
-        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
-        allow delete: if isExistingOwner(userId);
-      }
+    match /items/{itemId} {
+      // Public read access for all items
+      allow get, list: if true;
+      
+      // Write access rules
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
     }
   }
 }
