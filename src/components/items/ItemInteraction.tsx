@@ -44,8 +44,7 @@ export function ItemInteraction({ item }: { item: Item }) {
         title: "Item Resolved!",
         description: "You've marked this item as resolved."
       });
-      // Give a moment for the optimistic update to be visible before refresh
-      setTimeout(() => router.refresh(), 500);
+      router.refresh();
     } catch {
       toast({
         variant: "destructive",
