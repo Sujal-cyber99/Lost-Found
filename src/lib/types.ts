@@ -1,0 +1,27 @@
+import type { PlaceHolderImages } from "./placeholder-images";
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  avatarUrl: string;
+};
+
+export type ItemCategory = "electronics" | "personal" | "clothing" | "other";
+export type ItemStatus = "lost" | "found" | "resolved";
+
+export type Item = {
+  id: string;
+  title: string;
+  description: string;
+  category: ItemCategory;
+  status: ItemStatus;
+  date: Date;
+  images: string[];
+  location: {
+    lat: number;
+    lng: number;
+  };
+  userId: string;
+  user?: User;
+};

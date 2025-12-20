@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A lost black leather wallet.",
+      "imageUrl": "https://images.unsplash.com/photo-1637168943285-a8f9ea0dc3f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsZWF0aGVyJTIwd2FsbGV0fGVufDB8fHx8MTc2NjEyOTk5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leather wallet"
+    },
+    {
+      "id": "2",
+      "description": "A set of keys on a silver keyring.",
+      "imageUrl": "https://images.unsplash.com/photo-1639789974877-420aeefb5ef6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxrZXlzJTIwa2V5cmluZ3xlbnwwfHx8fDE3NjYyMTUxNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "keys keyring"
+    },
+    {
+      "id": "3",
+      "description": "A smartphone with a cracked screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1731391747629-fbcba9014453?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzbWFydHBob25lJTIwY3JhY2tlZHxlbnwwfHx8fDE3NjYyMTUxNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smartphone cracked"
+    },
+    {
+      "id": "4",
+      "description": "A blue umbrella left on a park bench.",
+      "imageUrl": "https://images.unsplash.com/photo-1575909023699-abee2c76f67f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxibHVlJTIwdW1icmVsbGF8ZW58MHx8fHwxNzY2MjA3MjcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blue umbrella"
+    },
+    {
+      "id": "5",
+      "description": "A children's teddy bear.",
+      "imageUrl": "https://images.unsplash.com/photo-1562040506-a9b32cb51b94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0ZWRkeSUyMGJlYXJ8ZW58MHx8fHwxNzY2MjE1MTU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "teddy bear"
+    },
+    {
+      "id": "6",
+      "description": "A pair of sunglasses.",
+      "imageUrl": "https://images.unsplash.com/photo-1584036553516-bf83210aa16c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzdW5nbGFzc2VzfGVufDB8fHx8MTc2NjIxNTE1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sunglasses"
+    },
+    {
+      "id": "7",
+      "description": "A red notebook.",
+      "imageUrl": "https://images.unsplash.com/photo-1653082674226-1d9046ab68b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyZWQlMjBub3RlYm9va3xlbnwwfHx8fDE3NjYyMTUxNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red notebook"
+    }
+  ]
 }

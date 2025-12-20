@@ -1,0 +1,89 @@
+"use client";
+
+import { useState } from "react";
+import { useAuth } from "@/hooks/use-auth";
+import type { Item } from "@/lib/types";
+import { Button } from "../ui/button";
+import { useToast } from "@/hooks/use-toast";
+import { updateItemStatus } from "@/lib/api";
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+
+export function ItemInteraction({ item }: { item: Item }) {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const isOwner = user?.id === item.userId;
+
+  const handleContact = () => {
+    toast({
+      title: `Contacting ${item.user?.name}`,
+      description: `An email has been sent to ${item.user?.email}. This is a mock action.`,
+    });
+  };
+
+  const handleMarkAsResolved = async () => {
+    setLoading(true);
+    try {
+      await updateItemStatus(item.id, 'resolved');
+      toast({
+        title: "Item Resolved!",
+        description: "You've marked this item as resolved."
+      });
+      router.refresh();
+    } catch {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to update item status."
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!user || item.status === 'resolved') return null;
+
+  return (
+    <div className="pt-6">
+      {isOwner ? (
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button className="w-full" disabled={loading}>
+              {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Mark as Resolved
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This action will mark the item as resolved and cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={handleMarkAsResolved}>Continue</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      ) : (
+        <Button className="w-full" variant="secondary" onClick={handleContact}>
+          Contact Owner
+        </Button>
+      )}
+    </div>
+  );
+}
